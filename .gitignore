@@ -1,1 +1,4 @@
 compile_commands.json
+build/
+test_org
+test_stage
