@@ -1,3 +1,4 @@
+# jour 1
 **Creation de l'arborescence, ajout du socle et des dossiers de documentation
 ## Repartition des roles
 **Responsable de livraison: Halidou Sawani Inoussa
@@ -5,6 +6,7 @@
 ## Organisation Git 
 Nous utilisons la branche 'main' comme branche de reference.
 **Chaque membre travaille sur sa branche et propose son code via des Pull Requests.
+# jour 2
 ## Travail réalisé
 **Creation de la classe 'Organisme' avec ses invariants (nom non vide) et sa documentation Doxygen
 **Creation de la classe 'Stage' avec composition de 'Organisme' et invariants (sujet non vide, coherence des dates)
@@ -14,3 +16,11 @@ Nous utilisons la branche 'main' comme branche de reference.
 ## Decisions prises
 **Application stricte de la règle d'or (Section 2.3) : le socle reste intact à la racine, notre code est totalement isolé dans le dossier 'modules/stages'.
 **Utilisation du namespace 'uin::stages' pour éviter tout conflit de noms.
+# jour 3
+## Travail réalisé
+**Creation des fichiers d'implémentation '.cpp' correspondants ('organisme.cpp' et 'stage.cpp') pour séparer les interfaces de la logique metier.
+**Ajout des invariants (ET-10) dans les constructeurs (ex: refus d'un nom d'organisme vide, cohérence des dates de stage).
+**Configuration du fichier 'CMakeLists.txt' du module pour compiler les nouveaux fichiers '.cpp' et générer les commandes de compilation.
+## Décisions prises
+**Utilisation de la directive CMake `CMAKE_EXPORT_COMPILE_COMMANDS=ON` pour générer un fichier de compilation propre et adapté aux chemins relatifs du projet de groupe.
+**Application stricte de la règle d'or : le socle reste intact à la racine, tout notre code est isolé dans le namespace 'uin::stages'.
