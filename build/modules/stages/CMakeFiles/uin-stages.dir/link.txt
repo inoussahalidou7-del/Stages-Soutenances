@@ -1,0 +1,1 @@
+/usr/bin/c++ "CMakeFiles/uin-stages.dir/app/main.cpp.o" -o uin-stages  libuincampus_stages.a ../../src/libuincampus_core.a 

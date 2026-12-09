@@ -1,7 +1,8 @@
 # modules/stages/CMakeLists.txt
 add_library(uincampus_stages
     src/organisme.cpp
-    src/stage.cpp)
+    src/stage.cpp
+    src/convention.cpp)
 target_include_directories(uincampus_stages PUBLIC include)
 target_link_libraries(uincampus_stages
     PUBLIC uincampus_core

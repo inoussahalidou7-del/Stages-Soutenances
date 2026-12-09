@@ -1,0 +1,74 @@
+[
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/version.cpp.o -c /home/inoussa/Stages-Soutenances/src/version.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/version.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/version.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/regles.cpp.o -c /home/inoussa/Stages-Soutenances/src/regles.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/regles.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/regles.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/saisie.cpp.o -c /home/inoussa/Stages-Soutenances/src/saisie.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/saisie.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/saisie.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/calculs.cpp.o -c /home/inoussa/Stages-Soutenances/src/calculs.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/calculs.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/calculs.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/note.cpp.o -c /home/inoussa/Stages-Soutenances/src/note.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/note.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/note.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/ue.cpp.o -c /home/inoussa/Stages-Soutenances/src/ue.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/ue.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/ue.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/src",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/src/generated -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_core.dir/etudiant.cpp.o -c /home/inoussa/Stages-Soutenances/src/etudiant.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/src/etudiant.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/app",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uin-campus.dir/main.cpp.o -c /home/inoussa/Stages-Soutenances/app/main.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/app/main.cpp",
+  "output": "app/CMakeFiles/uin-campus.dir/main.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/src/organisme.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/modules/stages/src/organisme.cpp",
+  "output": "modules/stages/CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_stages.dir/src/stage.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/src/stage.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/modules/stages/src/stage.cpp",
+  "output": "modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_stages.dir/src/convention.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp",
+  "output": "modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uin-stages.dir/app/main.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/app/main.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/modules/stages/app/main.cpp",
+  "output": "modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.o"
+}
+]
