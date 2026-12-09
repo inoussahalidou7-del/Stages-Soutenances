@@ -39,13 +39,13 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = /home/inoussa/tp2/uin-campus/build/debug/
+cmake_ninja_workdir = /home/inoussa/Stages-Soutenances/build/debug/
 
 #############################################
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -56,7 +56,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/tp2/uin-campus -B/home/inoussa/tp2/uin-campus/build/debug
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/Stages-Soutenances -B/home/inoussa/Stages-Soutenances/build/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -74,7 +74,7 @@ build list_install_components: phony
 # Utility command for install
 
 build CMakeFiles/install.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -86,7 +86,7 @@ build install: phony CMakeFiles/install.util
 # Utility command for install/local
 
 build CMakeFiles/install/local.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -98,7 +98,7 @@ build install/local: phony CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build CMakeFiles/install/strip.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -107,7 +107,7 @@ build install/strip: phony CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/inoussa/tp2/uin-campus/CMakeLists.txt
+# /home/inoussa/Stages-Soutenances/CMakeLists.txt
 # =============================================================================
 
 # =============================================================================
@@ -119,54 +119,68 @@ build install/strip: phony CMakeFiles/install/strip.util
 
 build cmake_object_order_depends_target_uincampus_core: phony || src/CMakeFiles/uincampus_core.dir
 
-build src/CMakeFiles/uincampus_core.dir/version.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/version.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/version.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/version.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/version.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/regles.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/regles.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/regles.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/regles.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/regles.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/saisie.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/saisie.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/saisie.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/saisie.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/saisie.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/calculs.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/calculs.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/calculs.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/calculs.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/calculs.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/note.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/note.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/note.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/note.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/note.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/ue.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/ue.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/ue.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/ue.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/ue.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
-build src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/tp2/uin-campus/src/etudiant.cpp || cmake_object_order_depends_target_uincampus_core
+build src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/inoussa/Stages-Soutenances/src/etudiant.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include -I/home/inoussa/tp2/uin-campus/build/debug/src/generated
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include -I/home/inoussa/Stages-Soutenances/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
+  TARGET_PDB = src/libuincampus_core.pdb
 
 
 # =============================================================================
@@ -181,15 +195,16 @@ build src/libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug s
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
   TARGET_FILE = src/libuincampus_core.a
-  TARGET_PDB = uincampus_core.a.dbg
+  TARGET_PDB = src/libuincampus_core.pdb
 
 
 #############################################
 # Utility command for edit_cache
 
 build src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/src && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/src && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -200,7 +215,7 @@ build src/edit_cache: phony src/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/src && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/tp2/uin-campus -B/home/inoussa/tp2/uin-campus/build/debug
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/src && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/Stages-Soutenances -B/home/inoussa/Stages-Soutenances/build/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -218,7 +233,7 @@ build src/list_install_components: phony
 # Utility command for install
 
 build src/CMakeFiles/install.util: CUSTOM_COMMAND src/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/src && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/src && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -230,7 +245,7 @@ build src/install: phony src/CMakeFiles/install.util
 # Utility command for install/local
 
 build src/CMakeFiles/install/local.util: CUSTOM_COMMAND src/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/src && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/src && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -242,7 +257,7 @@ build src/install/local: phony src/CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build src/CMakeFiles/install/strip.util: CUSTOM_COMMAND src/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/src && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/src && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -251,7 +266,7 @@ build src/install/strip: phony src/CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/inoussa/tp2/uin-campus/CMakeLists.txt
+# /home/inoussa/Stages-Soutenances/CMakeLists.txt
 # =============================================================================
 
 # =============================================================================
@@ -263,12 +278,14 @@ build src/install/strip: phony src/CMakeFiles/install/strip.util
 
 build cmake_object_order_depends_target_uin-campus: phony || cmake_object_order_depends_target_uincampus_core
 
-build app/CMakeFiles/uin-campus.dir/main.cpp.o: CXX_COMPILER__uin-campus_unscanned_Debug /home/inoussa/tp2/uin-campus/app/main.cpp || cmake_object_order_depends_target_uin-campus
+build app/CMakeFiles/uin-campus.dir/main.cpp.o: CXX_COMPILER__uin-campus_unscanned_Debug /home/inoussa/Stages-Soutenances/app/main.cpp || cmake_object_order_depends_target_uin-campus
   DEP_FILE = app/CMakeFiles/uin-campus.dir/main.cpp.o.d
   FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
-  INCLUDES = -I/home/inoussa/tp2/uin-campus/include
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/include
   OBJECT_DIR = app/CMakeFiles/uin-campus.dir
   OBJECT_FILE_DIR = app/CMakeFiles/uin-campus.dir
+  TARGET_COMPILE_PDB = app/CMakeFiles/uin-campus.dir/
+  TARGET_PDB = app/uin-campus.pdb
 
 
 # =============================================================================
@@ -285,15 +302,16 @@ build app/uin-campus: CXX_EXECUTABLE_LINKER__uin-campus_Debug app/CMakeFiles/uin
   OBJECT_DIR = app/CMakeFiles/uin-campus.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = app/CMakeFiles/uin-campus.dir/
   TARGET_FILE = app/uin-campus
-  TARGET_PDB = uin-campus.dbg
+  TARGET_PDB = app/uin-campus.pdb
 
 
 #############################################
 # Utility command for edit_cache
 
 build app/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/app && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/app && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -304,7 +322,7 @@ build app/edit_cache: phony app/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build app/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/app && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/tp2/uin-campus -B/home/inoussa/tp2/uin-campus/build/debug
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/app && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/Stages-Soutenances -B/home/inoussa/Stages-Soutenances/build/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -322,7 +340,7 @@ build app/list_install_components: phony
 # Utility command for install
 
 build app/CMakeFiles/install.util: CUSTOM_COMMAND app/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/app && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/app && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -334,7 +352,7 @@ build app/install: phony app/CMakeFiles/install.util
 # Utility command for install/local
 
 build app/CMakeFiles/install/local.util: CUSTOM_COMMAND app/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/app && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/app && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -346,7 +364,7 @@ build app/install/local: phony app/CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build app/CMakeFiles/install/strip.util: CUSTOM_COMMAND app/all
-  COMMAND = cd /home/inoussa/tp2/uin-campus/build/debug/app && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/app && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -354,13 +372,170 @@ build app/CMakeFiles/install/strip.util: CUSTOM_COMMAND app/all
 build app/install/strip: phony app/CMakeFiles/install/strip.util
 
 # =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/inoussa/Stages-Soutenances/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target uincampus_stages
+
+
+#############################################
+# Order-only phony target for uincampus_stages
+
+build cmake_object_order_depends_target_uincampus_stages: phony || cmake_object_order_depends_target_uincampus_core
+
+build modules/stages/CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o: CXX_COMPILER__uincampus_stages_unscanned_Debug /home/inoussa/Stages-Soutenances/modules/stages/src/organisme.cpp || cmake_object_order_depends_target_uincampus_stages
+  DEP_FILE = modules/stages/CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include
+  OBJECT_DIR = modules/stages/CMakeFiles/uincampus_stages.dir
+  OBJECT_FILE_DIR = modules/stages/CMakeFiles/uincampus_stages.dir/src
+  TARGET_COMPILE_PDB = modules/stages/CMakeFiles/uincampus_stages.dir/uincampus_stages.pdb
+  TARGET_PDB = modules/stages/libuincampus_stages.pdb
+
+build modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.o: CXX_COMPILER__uincampus_stages_unscanned_Debug /home/inoussa/Stages-Soutenances/modules/stages/src/stage.cpp || cmake_object_order_depends_target_uincampus_stages
+  DEP_FILE = modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include
+  OBJECT_DIR = modules/stages/CMakeFiles/uincampus_stages.dir
+  OBJECT_FILE_DIR = modules/stages/CMakeFiles/uincampus_stages.dir/src
+  TARGET_COMPILE_PDB = modules/stages/CMakeFiles/uincampus_stages.dir/uincampus_stages.pdb
+  TARGET_PDB = modules/stages/libuincampus_stages.pdb
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target uincampus_stages
+
+
+#############################################
+# Link the static library modules/stages/libuincampus_stages.a
+
+build modules/stages/libuincampus_stages.a: CXX_STATIC_LIBRARY_LINKER__uincampus_stages_Debug modules/stages/CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.o || src/libuincampus_core.a
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = modules/stages/CMakeFiles/uincampus_stages.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_COMPILE_PDB = modules/stages/CMakeFiles/uincampus_stages.dir/uincampus_stages.pdb
+  TARGET_FILE = modules/stages/libuincampus_stages.a
+  TARGET_PDB = modules/stages/libuincampus_stages.pdb
+
+# =============================================================================
+# Object build statements for EXECUTABLE target uin-stages
+
+
+#############################################
+# Order-only phony target for uin-stages
+
+build cmake_object_order_depends_target_uin-stages: phony || cmake_object_order_depends_target_uincampus_core cmake_object_order_depends_target_uincampus_stages
+
+build modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.o: CXX_COMPILER__uin-stages_unscanned_Debug /home/inoussa/Stages-Soutenances/modules/stages/app/main.cpp || cmake_object_order_depends_target_uin-stages
+  DEP_FILE = modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include
+  OBJECT_DIR = modules/stages/CMakeFiles/uin-stages.dir
+  OBJECT_FILE_DIR = modules/stages/CMakeFiles/uin-stages.dir/app
+  TARGET_COMPILE_PDB = modules/stages/CMakeFiles/uin-stages.dir/
+  TARGET_PDB = modules/stages/uin-stages.pdb
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target uin-stages
+
+
+#############################################
+# Link the executable modules/stages/uin-stages
+
+build modules/stages/uin-stages: CXX_EXECUTABLE_LINKER__uin-stages_Debug modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.o | modules/stages/libuincampus_stages.a src/libuincampus_core.a || modules/stages/libuincampus_stages.a src/libuincampus_core.a
+  FLAGS = -g
+  LINK_FLAGS = -fsanitize=address,undefined
+  LINK_LIBRARIES = modules/stages/libuincampus_stages.a  src/libuincampus_core.a
+  OBJECT_DIR = modules/stages/CMakeFiles/uin-stages.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_COMPILE_PDB = modules/stages/CMakeFiles/uin-stages.dir/
+  TARGET_FILE = modules/stages/uin-stages
+  TARGET_PDB = modules/stages/uin-stages.pdb
+
+
+#############################################
+# Utility command for edit_cache
+
+build modules/stages/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/modules/stages && /usr/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+  DESC = No interactive CMake dialog available...
+  restat = 1
+
+build modules/stages/edit_cache: phony modules/stages/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build modules/stages/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/modules/stages && /usr/bin/cmake --regenerate-during-build -S/home/inoussa/Stages-Soutenances -B/home/inoussa/Stages-Soutenances/build/debug
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build modules/stages/rebuild_cache: phony modules/stages/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build modules/stages/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build modules/stages/CMakeFiles/install.util: CUSTOM_COMMAND modules/stages/all
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/modules/stages && /usr/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build modules/stages/install: phony modules/stages/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build modules/stages/CMakeFiles/install/local.util: CUSTOM_COMMAND modules/stages/all
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/modules/stages && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build modules/stages/install/local: phony modules/stages/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build modules/stages/CMakeFiles/install/strip.util: CUSTOM_COMMAND modules/stages/all
+  COMMAND = cd /home/inoussa/Stages-Soutenances/build/debug/modules/stages && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build modules/stages/install/strip: phony modules/stages/CMakeFiles/install/strip.util
+
+# =============================================================================
 # Target aliases.
 
 build libuincampus_core.a: phony src/libuincampus_core.a
 
+build libuincampus_stages.a: phony modules/stages/libuincampus_stages.a
+
 build uin-campus: phony app/uin-campus
 
+build uin-stages: phony modules/stages/uin-stages
+
 build uincampus_core: phony src/libuincampus_core.a
+
+build uincampus_stages: phony modules/stages/libuincampus_stages.a
 
 # =============================================================================
 # Folder targets.
@@ -368,21 +543,28 @@ build uincampus_core: phony src/libuincampus_core.a
 # =============================================================================
 
 #############################################
-# Folder: /home/inoussa/tp2/uin-campus/build/debug
+# Folder: /home/inoussa/Stages-Soutenances/build/debug
 
-build all: phony src/all app/all
+build all: phony src/all app/all modules/stages/all
 
 # =============================================================================
 
 #############################################
-# Folder: /home/inoussa/tp2/uin-campus/build/debug/app
+# Folder: /home/inoussa/Stages-Soutenances/build/debug/app
 
 build app/all: phony app/uin-campus
 
 # =============================================================================
 
 #############################################
-# Folder: /home/inoussa/tp2/uin-campus/build/debug/src
+# Folder: /home/inoussa/Stages-Soutenances/build/debug/modules/stages
+
+build modules/stages/all: phony modules/stages/libuincampus_stages.a modules/stages/uin-stages
+
+# =============================================================================
+
+#############################################
+# Folder: /home/inoussa/Stages-Soutenances/build/debug/src
 
 build src/all: phony src/libuincampus_core.a
 
@@ -393,14 +575,14 @@ build src/all: phony src/libuincampus_core.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | /home/inoussa/tp2/uin-campus/CMakeLists.txt /home/inoussa/tp2/uin-campus/app/CMakeLists.txt /home/inoussa/tp2/uin-campus/src/CMakeLists.txt /home/inoussa/tp2/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | /home/inoussa/Stages-Soutenances/CMakeLists.txt /home/inoussa/Stages-Soutenances/app/CMakeLists.txt /home/inoussa/Stages-Soutenances/modules/stages/CMakeLists.txt /home/inoussa/Stages-Soutenances/src/CMakeLists.txt /home/inoussa/Stages-Soutenances/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeCompilerIdDetection.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompileFeatures.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake /usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeNinjaFindMake.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitLinkInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseLibraryArchitecture.cmake /usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeTestCompilerCommon.cmake /usr/share/cmake-3.28/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-FindBinUtils.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/TI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Internal/FeatureTesting.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Determine-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/inoussa/tp2/uin-campus/CMakeLists.txt /home/inoussa/tp2/uin-campus/app/CMakeLists.txt /home/inoussa/tp2/uin-campus/src/CMakeLists.txt /home/inoussa/tp2/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake: phony
+build /home/inoussa/Stages-Soutenances/CMakeLists.txt /home/inoussa/Stages-Soutenances/app/CMakeLists.txt /home/inoussa/Stages-Soutenances/modules/stages/CMakeLists.txt /home/inoussa/Stages-Soutenances/src/CMakeLists.txt /home/inoussa/Stages-Soutenances/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeCompilerIdDetection.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompileFeatures.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake /usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeNinjaFindMake.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitLinkInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseLibraryArchitecture.cmake /usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeTestCompilerCommon.cmake /usr/share/cmake-3.28/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-FindBinUtils.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/TI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Internal/FeatureTesting.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Determine-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake: phony
 
 
 #############################################

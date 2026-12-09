@@ -1,4 +1,4 @@
-# Install script for directory: /home/inoussa/tp2/uin-campus/src
+# Install script for directory: /home/inoussa/Stages-Soutenances/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
