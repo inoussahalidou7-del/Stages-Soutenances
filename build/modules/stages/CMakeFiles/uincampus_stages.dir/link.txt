@@ -1,2 +1,0 @@
-/usr/bin/ar qc libuincampus_stages.a CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o CMakeFiles/uincampus_stages.dir/src/stage.cpp.o
-/usr/bin/ranlib libuincampus_stages.a
