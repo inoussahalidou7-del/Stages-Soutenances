@@ -1,0 +1,38 @@
+#include "uincampus/stages/offre_stage.hpp"
+
+#include <stdexcept>
+#include <utility>
+
+namespace uin::stages {
+
+OffreStage::OffreStage(std::string titre, std::string description,
+                       Organisme organisme)
+    : titre_(std::move(titre)),
+      description_(std::move(description)),
+      organisme_(std::move(organisme))
+{
+    if (titre_.empty()) {
+        throw std::invalid_argument("Le titre de l'offre est obligatoire.");
+    }
+
+    if (description_.empty()) {
+        throw std::invalid_argument("La description de l'offre est obligatoire.");
+    }
+}
+
+const std::string& OffreStage::titre() const noexcept
+{
+    return titre_;
+}
+
+const std::string& OffreStage::description() const noexcept
+{
+    return description_;
+}
+
+const Organisme& OffreStage::organisme() const noexcept
+{
+    return organisme_;
+}
+
+}
