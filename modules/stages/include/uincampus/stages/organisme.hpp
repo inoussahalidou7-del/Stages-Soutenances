@@ -14,6 +14,7 @@ private:
     std::string secteur_;
 
 public:
+    Organisme()=default; 
     Organisme(std::string nom, std::string adresse, std::string secteur);
 
     const std::string& nom() const;

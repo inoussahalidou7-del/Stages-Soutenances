@@ -18,6 +18,7 @@ private:
     std::string date_fin_;
 
 public:
+    Stage()=default;
     Stage(std::string sujet, Organisme organisme, std::string matricule_etudiant, std::string date_debut, std::string date_fin);
 
     const std::string& sujet() const;
