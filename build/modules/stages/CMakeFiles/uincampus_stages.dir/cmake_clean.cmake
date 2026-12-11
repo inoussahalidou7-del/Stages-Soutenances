@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/uincampus_stages.dir/src/convention.cpp.o"
+  "CMakeFiles/uincampus_stages.dir/src/convention.cpp.o.d"
   "CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o"
   "CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o.d"
   "CMakeFiles/uincampus_stages.dir/src/stage.cpp.o"

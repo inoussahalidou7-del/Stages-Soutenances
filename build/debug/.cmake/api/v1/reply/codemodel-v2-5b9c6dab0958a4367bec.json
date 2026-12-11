@@ -102,7 +102,7 @@
 				{
 					"directoryIndex" : 3,
 					"id" : "uin-stages::@19d6f97b363316cda2d1",
-					"jsonFile" : "target-uin-stages-Debug-02e981b1f244c4770639.json",
+					"jsonFile" : "target-uin-stages-Debug-a1584a136540cad1d9a5.json",
 					"name" : "uin-stages",
 					"projectIndex" : 0
 				},
@@ -116,7 +116,7 @@
 				{
 					"directoryIndex" : 3,
 					"id" : "uincampus_stages::@19d6f97b363316cda2d1",
-					"jsonFile" : "target-uincampus_stages-Debug-3380f5a65cf9d874d6ca.json",
+					"jsonFile" : "target-uincampus_stages-Debug-22aa92e638d16dd9594e.json",
 					"name" : "uincampus_stages",
 					"projectIndex" : 0
 				}

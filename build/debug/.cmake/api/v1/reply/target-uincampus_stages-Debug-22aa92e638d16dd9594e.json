@@ -1,8 +1,9 @@
 {
+	"archive" : {},
 	"artifacts" : 
 	[
 		{
-			"path" : "modules/stages/uin-stages"
+			"path" : "modules/stages/libuincampus_stages.a"
 		}
 	],
 	"backtrace" : 1,
@@ -10,8 +11,9 @@
 	{
 		"commands" : 
 		[
-			"add_executable",
-			"target_link_libraries"
+			"add_library",
+			"target_link_libraries",
+			"target_include_directories"
 		],
 		"files" : 
 		[
@@ -25,17 +27,17 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 9,
+				"line" : 2,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 10,
+				"line" : 7,
 				"parent" : 0
 			},
 			{
-				"command" : 1,
+				"command" : 2,
 				"file" : 0,
 				"line" : 6,
 				"parent" : 0
@@ -82,7 +84,7 @@
 			"includes" : 
 			[
 				{
-					"backtrace" : 2,
+					"backtrace" : 3,
 					"path" : "/home/inoussa/Stages-Soutenances/modules/stages/include"
 				},
 				{
@@ -101,7 +103,9 @@
 			},
 			"sourceIndexes" : 
 			[
-				0
+				0,
+				1,
+				2
 			]
 		}
 	],
@@ -110,45 +114,11 @@
 		{
 			"backtrace" : 2,
 			"id" : "uincampus_core::@145eef247bfb46b6828c"
-		},
-		{
-			"backtrace" : 2,
-			"id" : "uincampus_stages::@19d6f97b363316cda2d1"
 		}
 	],
-	"id" : "uin-stages::@19d6f97b363316cda2d1",
-	"link" : 
-	{
-		"commandFragments" : 
-		[
-			{
-				"fragment" : "-g",
-				"role" : "flags"
-			},
-			{
-				"fragment" : "",
-				"role" : "flags"
-			},
-			{
-				"backtrace" : 2,
-				"fragment" : "-fsanitize=address,undefined",
-				"role" : "flags"
-			},
-			{
-				"backtrace" : 2,
-				"fragment" : "modules/stages/libuincampus_stages.a",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 3,
-				"fragment" : "src/libuincampus_core.a",
-				"role" : "libraries"
-			}
-		],
-		"language" : "CXX"
-	},
-	"name" : "uin-stages",
-	"nameOnDisk" : "uin-stages",
+	"id" : "uincampus_stages::@19d6f97b363316cda2d1",
+	"name" : "uincampus_stages",
+	"nameOnDisk" : "libuincampus_stages.a",
 	"paths" : 
 	{
 		"build" : "modules/stages",
@@ -160,7 +130,9 @@
 			"name" : "Source Files",
 			"sourceIndexes" : 
 			[
-				0
+				0,
+				1,
+				2
 			]
 		}
 	],
@@ -169,9 +141,21 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "modules/stages/app/main.cpp",
+			"path" : "modules/stages/src/organisme.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "modules/stages/src/stage.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "modules/stages/src/convention.cpp",
 			"sourceGroupIndex" : 0
 		}
 	],
-	"type" : "EXECUTABLE"
+	"type" : "STATIC_LIBRARY"
 }

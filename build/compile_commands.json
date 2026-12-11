@@ -61,6 +61,12 @@
 },
 {
   "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
+  "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uincampus_stages.dir/src/convention.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp",
+  "file": "/home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp",
+  "output": "modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o"
+},
+{
+  "directory": "/home/inoussa/Stages-Soutenances/build/modules/stages",
   "command": "/usr/bin/c++  -I/home/inoussa/Stages-Soutenances/modules/stages/include -I/home/inoussa/Stages-Soutenances/include -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -o CMakeFiles/uin-stages.dir/app/main.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/app/main.cpp",
   "file": "/home/inoussa/Stages-Soutenances/modules/stages/app/main.cpp",
   "output": "modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.o"

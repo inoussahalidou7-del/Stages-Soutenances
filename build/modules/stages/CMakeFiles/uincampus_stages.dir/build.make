@@ -97,19 +97,35 @@ modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/uincampus_stages.dir/src/stage.cpp.s"
 	cd /home/inoussa/Stages-Soutenances/build/modules/stages && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/inoussa/Stages-Soutenances/modules/stages/src/stage.cpp -o CMakeFiles/uincampus_stages.dir/src/stage.cpp.s
 
+modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o: modules/stages/CMakeFiles/uincampus_stages.dir/flags.make
+modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o: /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp
+modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o: modules/stages/CMakeFiles/uincampus_stages.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/inoussa/Stages-Soutenances/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o"
+	cd /home/inoussa/Stages-Soutenances/build/modules/stages && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o -MF CMakeFiles/uincampus_stages.dir/src/convention.cpp.o.d -o CMakeFiles/uincampus_stages.dir/src/convention.cpp.o -c /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp
+
+modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/uincampus_stages.dir/src/convention.cpp.i"
+	cd /home/inoussa/Stages-Soutenances/build/modules/stages && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp > CMakeFiles/uincampus_stages.dir/src/convention.cpp.i
+
+modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/uincampus_stages.dir/src/convention.cpp.s"
+	cd /home/inoussa/Stages-Soutenances/build/modules/stages && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/inoussa/Stages-Soutenances/modules/stages/src/convention.cpp -o CMakeFiles/uincampus_stages.dir/src/convention.cpp.s
+
 # Object files for target uincampus_stages
 uincampus_stages_OBJECTS = \
 "CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o" \
-"CMakeFiles/uincampus_stages.dir/src/stage.cpp.o"
+"CMakeFiles/uincampus_stages.dir/src/stage.cpp.o" \
+"CMakeFiles/uincampus_stages.dir/src/convention.cpp.o"
 
 # External object files for target uincampus_stages
 uincampus_stages_EXTERNAL_OBJECTS =
 
 modules/stages/libuincampus_stages.a: modules/stages/CMakeFiles/uincampus_stages.dir/src/organisme.cpp.o
 modules/stages/libuincampus_stages.a: modules/stages/CMakeFiles/uincampus_stages.dir/src/stage.cpp.o
+modules/stages/libuincampus_stages.a: modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o
 modules/stages/libuincampus_stages.a: modules/stages/CMakeFiles/uincampus_stages.dir/build.make
 modules/stages/libuincampus_stages.a: modules/stages/CMakeFiles/uincampus_stages.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/inoussa/Stages-Soutenances/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libuincampus_stages.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/inoussa/Stages-Soutenances/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libuincampus_stages.a"
 	cd /home/inoussa/Stages-Soutenances/build/modules/stages && $(CMAKE_COMMAND) -P CMakeFiles/uincampus_stages.dir/cmake_clean_target.cmake
 	cd /home/inoussa/Stages-Soutenances/build/modules/stages && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/uincampus_stages.dir/link.txt --verbose=$(VERBOSE)
 

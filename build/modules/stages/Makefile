@@ -213,6 +213,30 @@ app/main.cpp.s:
 	cd /home/inoussa/Stages-Soutenances/build && $(MAKE) $(MAKESILENT) -f modules/stages/CMakeFiles/uin-stages.dir/build.make modules/stages/CMakeFiles/uin-stages.dir/app/main.cpp.s
 .PHONY : app/main.cpp.s
 
+src/convention.o: src/convention.cpp.o
+.PHONY : src/convention.o
+
+# target to build an object file
+src/convention.cpp.o:
+	cd /home/inoussa/Stages-Soutenances/build && $(MAKE) $(MAKESILENT) -f modules/stages/CMakeFiles/uincampus_stages.dir/build.make modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.o
+.PHONY : src/convention.cpp.o
+
+src/convention.i: src/convention.cpp.i
+.PHONY : src/convention.i
+
+# target to preprocess a source file
+src/convention.cpp.i:
+	cd /home/inoussa/Stages-Soutenances/build && $(MAKE) $(MAKESILENT) -f modules/stages/CMakeFiles/uincampus_stages.dir/build.make modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.i
+.PHONY : src/convention.cpp.i
+
+src/convention.s: src/convention.cpp.s
+.PHONY : src/convention.s
+
+# target to generate assembly for a file
+src/convention.cpp.s:
+	cd /home/inoussa/Stages-Soutenances/build && $(MAKE) $(MAKESILENT) -f modules/stages/CMakeFiles/uincampus_stages.dir/build.make modules/stages/CMakeFiles/uincampus_stages.dir/src/convention.cpp.s
+.PHONY : src/convention.cpp.s
+
 src/organisme.o: src/organisme.cpp.o
 .PHONY : src/organisme.o
 
@@ -278,6 +302,9 @@ help:
 	@echo "... app/main.o"
 	@echo "... app/main.i"
 	@echo "... app/main.s"
+	@echo "... src/convention.o"
+	@echo "... src/convention.i"
+	@echo "... src/convention.s"
 	@echo "... src/organisme.o"
 	@echo "... src/organisme.i"
 	@echo "... src/organisme.s"
