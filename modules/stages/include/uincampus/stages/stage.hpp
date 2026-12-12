@@ -1,31 +1,43 @@
 #pragma once
 #include <string>
-#include "uincampus/stages/organisme.hpp"
+#include <stdexcept>
 
 namespace uin::stages {
 
+// Énumération pour les états du stage (STG-03)
+enum class EtatStage {
+    Propose,
+    ConventionSignee,
+    EnCours,
+    Soutenu,
+    Valide
+};
+
 /**
-* @brief Représente un stage effectué par un étudiant.
-* Invariants : Le sujet et le matricule ne peuvent pas être vides.
-* La date de début doit être antérieure ou égale à la date de fin.
+* @brief Représente le suivi d'un stage pour un étudiant.
+* Invariant : Un stage doit être lié à une convention valide.
 */
 class Stage {
 private:
-    std::string sujet_;
-    Organisme organisme_; // Composition : un stage possède un organisme
-    std::string matricule_etudiant_;
+    int identifiant_;
+    int id_convention_;
+    EtatStage etat_;
     std::string date_debut_;
     std::string date_fin_;
 
 public:
-    Stage()=default;
-    Stage(std::string sujet, Organisme organisme, std::string matricule_etudiant, std::string date_debut, std::string date_fin);
+    Stage() = default;
 
-    const std::string& sujet() const;
-    const Organisme& organisme() const;
-    const std::string& matriculeEtudiant() const;
-    const std::string& dateDebut() const;
-    const std::string& dateFin() const;
+    Stage(int identifiant, int id_convention, EtatStage etat, std::string date_debut, std::string date_fin);
+
+    int identifiant() const { return identifiant_; }
+    int idConvention() const { return id_convention_; }
+    EtatStage etat() const { return etat_; }
+    const std::string& dateDebut() const { return date_debut_; }
+    const std::string& dateFin() const { return date_fin_; }
+
+    // Méthode pour changer d'état (la logique de transition sera gérée par ton camarade)
+    void changerEtat(EtatStage nouvelEtat) { etat_ = nouvelEtat; }
 };
 
 } // namespace uin::stages
