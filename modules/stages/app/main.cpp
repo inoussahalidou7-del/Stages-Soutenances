@@ -1,25 +1,234 @@
 #include <iostream>
-#include <vector>
+#include <string>
+#include <regex>
+#include <cctype>
+#include <stdexcept>
+#include "uincampus/stages/gestionnaire_stage.hpp"
 #include "uincampus/stages/persistance.hpp"
 
-int main() {
-    try {
-        // Création d'un stage
-        uin::stages::Organisme orga("Orange", "Niamey", "Télécoms");
-        uin::stages::Stage stage("Dev C++", orga, "ETU-123", "2024-06-01", "2024-08-31");
+// ==========================================
+// FONCTIONS DE SAISIE ET VALIDATION ROBUSTES
+// ==========================================
+
+// 1. Lit un entier (rejette les lettres)
+int lireEntier(const std::string& message) {
+    int valeur;
+    while (true) {
+        std::cout << message;
+        std::string saisie;
+        std::getline(std::cin, saisie);
+        try {
+            std::size_t pos;
+            valeur = std::stoi(saisie, &pos);
+            if (pos != saisie.length()) {
+                throw std::invalid_argument("Caracteres invalides.");
+            }
+            return valeur;
+        } catch (...) {
+            std::cout << "Erreur : veuillez entrer un nombre valide.\n";
+        }
+    }
+}
+
+// 2. Lit un texte générique (ex: Sujet de stage) - refuse le vide et exige au moins une lettre
+std::string lireTexte(const std::string& message) {
+    std::string saisie;
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
        
-        std::vector<uin::stages::Stage> mes_stages = {stage};
+        bool contientLettre = false;
+        for (char c : saisie) {
+            if (std::isalpha(static_cast<unsigned char>(c))) {
+                contientLettre = true;
+                break;
+            }
+        }
+       
+        if (!saisie.empty() && contientLettre) return saisie;
+        std::cout << "Erreur : le texte doit contenir au moins une lettre et ne pas etre vide.\n";
+    }
+}
 
-        // Sauvegarde
-        uin::stages::sauvegarderStages(mes_stages, "test.json");
-        std::cout << "Stage sauvegarde !" << std::endl;
+// 3. Valide un Nom (lettres, espaces, tirets, apostrophes uniquement)
+std::string lireNom(const std::string& message) {
+    std::string saisie;
+    std::regex formatNom(R"(^[a-zA-Z\s\-']+$)");
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+        if (std::regex_match(saisie, formatNom)) return saisie;
+        std::cout << "Erreur : le nom ne doit contenir que des lettres (pas de chiffres).\n";
+    }
+}
 
-        // Rechargement
-        auto charges = uin::stages::chargerStages("test.json");
-        std::cout << "Stage recharge : " << charges[0].sujet() << std::endl;
+// 4. Valide une Adresse (lettres ET chiffres)
+std::string lireAdresse(const std::string& message) {
+    std::string saisie;
+    std::regex formatAdresse(R"(^[a-zA-Z0-9\s\-',\.]+$)");
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+        bool aLettre = false;
+        for (char c : saisie) {
+            if (std::isalpha(static_cast<unsigned char>(c))) { aLettre = true; break; }
+        }
+        if (std::regex_match(saisie, formatAdresse) && aLettre) return saisie;
+        std::cout << "Erreur : adresse invalide (ex: 12 Rue de la Paix).\n";
+    }
+}
 
-    } catch (const std::exception& e) {
-        std::cerr << "Erreur : " << e.what() << std::endl;
+// 5. Valide un Téléphone (chiffres, espaces, tirets, +)
+std::string lireTelephone(const std::string& message) {
+    std::string saisie;
+    std::regex formatTel(R"(^[0-9\s\-+]+$)");
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+        if (std::regex_match(saisie, formatTel)) return saisie;
+        std::cout << "Erreur : le telephone ne doit contenir que des chiffres, espaces ou tirets.\n";
+    }
+}
+
+// 6. Valide un Email
+std::string lireEmail(const std::string& message) {
+    std::string saisie;
+    std::regex formatEmail(R"(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+        if (std::regex_match(saisie, formatEmail)) return saisie;
+        std::cout << "Erreur : format d'email invalide (ex: contact@orange.ne).\n";
+    }
+}
+
+// 7. Valide une Date réelle (Format AAAA-MM-JJ + vérification du calendrier)
+std::string lireDate(const std::string& message) {
+    std::string saisie;
+    std::regex formatDate(R"(^\d{4}-\d{2}-\d{2}$)");
+   
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+       
+        if (std::regex_match(saisie, formatDate)) {
+            int annee = std::stoi(saisie.substr(0, 4));
+            int mois = std::stoi(saisie.substr(5, 2));
+            int jour = std::stoi(saisie.substr(8, 2));
+            bool estValide = true;
+           
+            if (mois < 1 || mois > 12) {
+                estValide = false;
+            } else {
+                // Jours par mois (indice 0 non utilisé)
+                int joursDansMois[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+                // Vérification année bissextile
+                if ((annee % 4 == 0 && annee % 100 != 0) || (annee % 400 == 0)) {
+                    joursDansMois[2] = 29;
+                }
+                if (jour < 1 || jour > joursDansMois[mois]) {
+                    estValide = false;
+                }
+            }
+           
+            if (estValide) return saisie;
+        }
+        std::cout << "Erreur : date invalide ou inexistante. Utilisez AAAA-MM-JJ.\n";
+    }
+}
+
+// ==========================================
+// PROGRAMME PRINCIPAL
+// ==========================================
+
+int main() {
+    uin::stages::GestionnaireStage gestionnaire;
+    std::string fichier_donnees = "sauvegarde_stages.json";
+    int choix = -1;
+
+    try {
+        uin::stages::chargerDonnees(gestionnaire, fichier_donnees);
+        std::cout << "Donnees chargees avec succes.\n";
+    } catch (...) {
+        std::cout << "Aucune donnee existante, demarrage a vide.\n";
+    }
+
+    while (choix != 0) {
+        std::cout << "\n=== UIN-Campus : Gestion des Stages ===\n";
+        std::cout << "1. Ajouter un organisme d'accueil\n";
+        std::cout << "2. Ajouter une convention de stage\n";
+        std::cout << "3. Afficher les organismes\n";
+        std::cout << "4. Afficher les conventions\n";
+        std::cout << "0. Quitter et sauvegarder\n";
+       
+        choix = lireEntier("Votre choix : ");
+
+        switch (choix) {
+            case 1: {
+                int id = lireEntier("ID : ");
+                std::string nom = lireNom("Nom : ");
+                std::string adresse = lireAdresse("Adresse : ");
+                std::string tel = lireTelephone("Telephone : ");
+                std::string email = lireEmail("Email : ");
+               
+                try {
+                    gestionnaire.ajouterOrganisme(uin::stages::OrganismeAccueil(id, nom, adresse, tel, email));
+                    std::cout << "Organisme ajoute !\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Erreur metier : " << e.what() << "\n";
+                }
+                break;
+            }
+            case 2: {
+                int id = lireEntier("ID Convention : ");
+                int id_orga = lireEntier("ID Organisme : ");
+                int id_tuteur = lireEntier("ID Tuteur : ");
+                int id_ens = lireEntier("ID Enseignant : ");
+               
+                std::string id_etud = lireTexte("Matricule Etudiant : ");
+                std::string sujet = lireTexte("Sujet : ");
+                std::string debut = lireDate("Date debut (AAAA-MM-JJ) : ");
+                std::string fin = lireDate("Date fin (AAAA-MM-JJ) : ");
+               
+                try {
+                    gestionnaire.ajouterConvention(uin::stages::ConventionStage(id, id_etud, id_orga, id_tuteur, id_ens, sujet, debut, fin));
+                    std::cout << "Convention ajoutee !\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Erreur metier : " << e.what() << "\n";
+                }
+                break;
+            }
+            case 3: {
+                std::cout << "\n--- Liste des Organismes ---\n";
+                if (gestionnaire.organismes().empty()) {
+                    std::cout << "Aucun organisme enregistre.\n";
+                } else {
+                    for (const auto& o : gestionnaire.organismes()) {
+                        std::cout << "ID: " << o.identifiant() << " | Nom: " << o.nom() << " | Adresse: " << o.adresse() << "\n";
+                    }
+                }
+                break;
+            }
+            case 4: {
+                std::cout << "\n--- Liste des Conventions ---\n";
+                if (gestionnaire.conventions().empty()) {
+                    std::cout << "Aucune convention enregistree.\n";
+                } else {
+                    for (const auto& c : gestionnaire.conventions()) {
+                        std::cout << "ID: " << c.identifiant() << " | Sujet: " << c.sujet() << " | Etudiant: " << c.idEtudiant() << "\n";
+                    }
+                }
+                break;
+            }
+            case 0:
+                std::cout << "Sauvegarde des donnees en cours...\n";
+                uin::stages::sauvegarderDonnees(gestionnaire, fichier_donnees);
+                std::cout << "Au revoir !\n";
+                break;
+            default:
+                std::cout << "Choix invalide. Veuillez reessayer.\n";
+                break;
+        }
     }
     return 0;
 }
