@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-#include <string>
 #include "uincampus/stages/organisme_accueil.hpp"
 #include "uincampus/stages/convention_stage.hpp"
 #include "uincampus/stages/stage.hpp"

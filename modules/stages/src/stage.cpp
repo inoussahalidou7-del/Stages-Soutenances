@@ -1,4 +1,5 @@
 #include "uincampus/stages/stage.hpp"
+#include <stdexcept>
 #include <utility>
 
 namespace uin::stages {

@@ -4,6 +4,7 @@ VERSION 0.1.0
 DESCRIPTION "Système de gestion académique de l'UIN"
 LANGUAGES CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+option(UINCAMPUS_BUILD_TESTS "Construire les tests unitaires" ON)
 option(UIN_ACTIVER_SANITIZERS "Activer AddressSanitizer et UBSan" OFF)
 # ---------------------------------------------------------------
 # Options communes à toutes les cibles du projet
