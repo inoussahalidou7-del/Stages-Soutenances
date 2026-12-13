@@ -1,20 +1,38 @@
+include(FetchContent)
+
+FetchContent_Declare(
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+
+FetchContent_MakeAvailable(json)
+
 add_library(uincampus_stages
     src/organisme.cpp
     src/stage.cpp
     src/offre_stage.cpp
+    src/convention.cpp
+    src/persistance.cpp
 )
 
-target_include_directories(uincampus_stages PUBLIC include)
+target_include_directories(uincampus_stages
+    PUBLIC include
+)
 
 target_link_libraries(uincampus_stages
-    PUBLIC uincampus_core
-    PRIVATE uincampus_options
+    PUBLIC
+        uincampus_core
+        nlohmann_json::nlohmann_json
+    PRIVATE
+        uincampus_options
 )
 
 add_executable(uin-stages app/main.cpp)
 
 target_link_libraries(uin-stages
-    PRIVATE uincampus_stages uincampus_options
+    PRIVATE
+        uincampus_stages
+        uincampus_options
 )
 
 if(BUILD_TESTING)

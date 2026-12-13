@@ -24,3 +24,12 @@ Nous utilisons la branche 'main' comme branche de reference.
 ## Décisions prises
 **Utilisation de la directive CMake `CMAKE_EXPORT_COMPILE_COMMANDS=ON` pour générer un fichier de compilation propre et adapté aux chemins relatifs du projet de groupe.
 **Application stricte de la règle d'or : le socle reste intact à la racine, tout notre code est isolé dans le namespace 'uin::stages'.
+# jour 4
+## Travail réalisé
+**Création de la structure de la classe 'Convention' avec composition du 'Stage' et invariants sur les tuteurs.
+**Création du fichier 'main.cpp' minimaliste dans le module pour valider la génération de l'exécutable.
+**Configuration complète du `CMakeLists.txt` du module (bibliothèque + exécutable).
+## Difficultés rencontrées
+**Aucun 
+## Décisions prises
+**Le `main.cpp` sera enrichi plus tard pour accueillir le menu interactif (EF-C05). Pour l'instant, il sert de point d'entrée technique.
