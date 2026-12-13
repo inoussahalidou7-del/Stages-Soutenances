@@ -3,6 +3,7 @@ project(UINCampus
 VERSION 0.1.0
 DESCRIPTION "Système de gestion académique de l'UIN"
 LANGUAGES CXX)
+include(CTest)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(UIN_ACTIVER_SANITIZERS "Activer AddressSanitizer et UBSan" OFF)
 # ---------------------------------------------------------------
