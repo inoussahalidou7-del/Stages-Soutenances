@@ -3,7 +3,6 @@
 
 namespace uin::stages {
 
-// Énumération pour les états du stage (STG-03)
 enum class EtatStage {
     Propose,
     ConventionSignee,
@@ -35,7 +34,6 @@ public:
     const std::string& dateDebut() const { return date_debut_; }
     const std::string& dateFin() const { return date_fin_; }
 
-    // Méthode pour changer d'état (la logique de transition sera gérée par ton camarade)
     void changerEtat(EtatStage nouvelEtat) { etat_ = nouvelEtat; }
 };
 

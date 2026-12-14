@@ -1,0 +1,253 @@
+# Conception du module Stages et Soutenances
+
+## 1. Présentation du projet
+
+Le projet consiste à développer un module de gestion des stages et des soutenances destiné à compléter le système UIN-Campus.
+
+Ce module doit permettre de gérer les organismes d'accueil, les offres de stage, les conventions, le suivi des stages, la composition des jurys et la planification des soutenances.
+
+Le développement sera réalisé en C++ moderne, en respectant les principes de la programmation orientée objet.
+
+## 2. Objectifs du module
+
+Le module Stages et Soutenances poursuit les objectifs suivants :
+
+- Gérer les organismes d'accueil et leurs offres de stage.
+- Créer et suivre les conventions de stage.
+- Contrôler les différentes étapes d'évolution d'un stage.
+- Constituer les jurys de soutenance en respectant les règles définies.
+- Planifier les soutenances sans conflit de salle ou de disponibilité des membres du jury.
+- Enregistrer et recharger les données du module.
+
+## 3. Périmètre fonctionnel
+
+Le module comprend cinq fonctionnalités principales :
+
+- STG-01 : Gestion des organismes d'accueil et des offres de stage.
+- STG-02 : Création et gestion des conventions de stage.
+- STG-03 : Suivi de l'état d'avancement des stages.
+- STG-04 : Composition des jurys de soutenance.
+- STG-05 : Planification des soutenances.
+
+Les fonctionnalités avancées seront envisagées après la réalisation des fonctionnalités principales.
+
+## 4. Identification des classes
+
+Le module Stages et Soutenances sera organisé autour des classes suivantes :
+
+- **OrganismeAccueil** : représente une entreprise ou une structure qui accueille les stagiaires.
+- **OffreStage** : représente une proposition de stage publiée par un organisme d'accueil.
+- **ConventionStage** : représente l'accord de stage reliant l'étudiant, l'organisme d'accueil et les encadrants.
+- **Stage** : assure le suivi et l'évolution du stage.
+- **Jury** : représente les membres chargés d'évaluer la soutenance.
+- **Soutenance** : représente une séance de soutenance avec sa date, son heure, sa salle et son jury.
+- **GestionnaireStage** : coordonne les opérations de gestion des stages.
+- **ServicePlanning** : organise les soutenances et vérifie les conflits de planning.
+
+## 5. Attributs et méthodes des classes
+
+Chaque classe possède des attributs qui décrivent ses informations et des méthodes qui définissent ses actions.
+
+### 5.1 OrganismeAccueil
+
+Attributs proposés :
+- Identifiant
+- Nom
+- Adresse
+- Téléphone
+- Email
+
+Méthodes proposées :
+- Ajouter un organisme
+- Modifier les informations
+- Consulter les informations
+
+### 5.2 OffreStage
+
+Attributs proposés :
+- Identifiant
+- Intitulé
+- Description
+- Conditions
+- Date limite
+- Identifiant de l'organisme
+
+Méthodes proposées :
+- Créer une offre
+- Modifier une offre
+- Consulter les offres
+
+### 5.3 ConventionStage
+
+Attributs proposés :
+- Identifiant
+- Identifiant de l'étudiant
+- Identifiant de l'organisme
+- Identifiant du tuteur
+- Identifiant de l'enseignant encadrant
+- Sujet du stage
+- Date de début
+- Date de fin
+
+Méthodes proposées :
+- Créer une convention
+- Modifier une convention
+- Vérifier les informations
+
+### 5.4 Stage
+
+Attributs proposés :
+- Identifiant
+- Identifiant de la convention
+- État du stage
+- Date de début
+- Date de fin
+
+Méthodes proposées :
+- Consulter l'état du stage
+- Modifier l'état du stage
+- Vérifier une transition d'état
+
+### 5.5 Jury
+
+Attributs proposés :
+- Identifiant
+- Président
+- Rapporteur
+- Encadrant
+
+Méthodes proposées :
+- Ajouter un membre
+- Vérifier la composition du jury
+- Vérifier les conditions de désignation du président
+
+### 5.6 Soutenance
+
+Attributs proposés :
+- Identifiant
+- Date
+- Heure
+- Durée
+- Salle
+- Jury
+
+Méthodes proposées :
+- Planifier une soutenance
+- Modifier une programmation
+- Vérifier les conflits
+
+## 6. Relations entre les classes
+
+Les principales relations envisagées sont les suivantes :
+
+- Un organisme d'accueil peut proposer plusieurs offres de stage.
+- Une convention de stage concerne un étudiant et un organisme d'accueil.
+- Une convention précise également le tuteur, l'enseignant encadrant et les dates du stage.
+- Un stage est associé à une convention.
+- Un jury est composé de plusieurs membres ayant des rôles différents.
+- Une soutenance est associée à un jury.
+- Le service de planification vérifie les disponibilités des salles et des membres du jury.
+
+Les étudiants et les enseignants seront liés aux classes existantes du système UIN-Campus, de préférence à travers leurs identifiants.
+
+## 7. Règles de gestion et contraintes
+
+Le module doit respecter les règles suivantes :
+
+- Un stage doit suivre les étapes autorisées de son cycle de vie.
+- Un stage ne peut pas passer directement à un état non autorisé.
+- Le président du jury doit respecter le niveau minimum de grade exigé.
+- L'enseignant encadrant ne peut pas être président du jury de son propre étudiant.
+- Deux soutenances ne peuvent pas être programmées dans la même salle au même moment.
+- Un membre du jury ne peut pas participer à deux soutenances qui se déroulent simultanément.
+- Les dates de début et de fin d'un stage doivent être cohérentes.
+
+## 8. Architecture et organisation du module
+
+Le module Stages et Soutenances doit compléter le système UIN-Campus sans modifier les fonctionnalités existantes du noyau.
+
+L'organisation proposée comprend :
+
+- **include/** : contient les fichiers d'en-tête des classes.
+- **src/** : contient les implémentations des classes.
+- **app/** : contient le programme principal et le menu de gestion.
+- **tests/** : contient les programmes de vérification.
+- **docs/** : contient la documentation du projet.
+
+Le module utilise les données existantes du noyau, notamment les étudiants et les enseignants, en respectant les dépendances entre les composants.
+
+## 9. Exigences de qualité et de validation
+
+Pour garantir la qualité du module, les mesures suivantes seront appliquées :
+
+- Respecter les principes de la programmation orientée objet.
+- Produire un code lisible, organisé et réutilisable.
+- Vérifier la compilation du projet avec CMake.
+- Tester les fonctionnalités principales.
+- Rejeter les données invalides avec des messages explicites.
+- Vérifier les règles de gestion avant toute opération.
+- Tester l'enregistrement et le rechargement des données.
+- Éviter les modifications inutiles du noyau UIN-Campus.
+
+Les choix de conception et les relations entre les classes seront validés avec les membres du groupe avant leur implémentation définitive.
+## 10. Diagramme UML préliminaire
+
+Le diagramme suivant présente les principales classes envisagées pour le module Stages et Soutenances ainsi que leurs relations.
+
+```mermaid
+classDiagram
+    OrganismeAccueil "1" --> "0..*" OffreStage : propose
+    OrganismeAccueil "1" --> "0..*" ConventionStage : accueille
+    ConventionStage "1" --> "1" Stage : concerne
+    Jury "1" --> "0..*" Soutenance : évalue
+    ServicePlanning --> Soutenance : planifie
+    GestionnaireStage --> OrganismeAccueil : gère
+    GestionnaireStage --> OffreStage : gère
+    GestionnaireStage --> ConventionStage : gère
+
+    class OrganismeAccueil
+    class OffreStage
+    class ConventionStage
+    class Stage
+    class Jury
+    class Soutenance
+    class GestionnaireStage
+    class ServicePlanning
+```
+
+Ce diagramme est une première proposition. Il devra être adapté après vérification des classes existantes dans UIN-Campus et validation par le groupe.
+## 11. Plan de tests et de validation
+
+Les tests permettront de vérifier le bon fonctionnement du module Stages et Soutenances ainsi que le respect des règles de gestion.
+
+### 11.1 Tests fonctionnels
+
+Les tests suivants sont prévus :
+
+| Test | Description | Résultat attendu |
+|---|---|---|
+| TEST-01 | Créer un organisme d'accueil valide | Organisme créé |
+| TEST-02 | Créer une offre de stage | Offre enregistrée |
+| TEST-03 | Créer une convention valide | Convention créée |
+| TEST-04 | Effectuer une transition d'état autorisée | Transition acceptée |
+| TEST-05 | Effectuer une transition d'état interdite | Opération rejetée |
+| TEST-06 | Désigner un président de jury ayant un grade insuffisant | Désignation rejetée |
+| TEST-07 | Désigner l'encadrant comme président du jury | Désignation rejetée |
+| TEST-08 | Programmer deux soutenances dans la même salle au même moment | Conflit détecté |
+| TEST-09 | Programmer deux soutenances avec un même membre de jury indisponible | Conflit détecté |
+| TEST-10 | Enregistrer puis recharger les données | Données retrouvées correctement |
+
+### 11.2 Critères de qualité
+
+Le module devra respecter les critères suivants :
+
+- Le code doit être lisible et organisé.
+- Les responsabilités des classes doivent être clairement définies.
+- Les erreurs doivent être traitées avec des messages compréhensibles.
+- Les données invalides doivent être rejetées.
+- Le programme doit compiler sans avertissements avec les options de compilation demandées.
+- Les fonctionnalités principales doivent être couvertes par des tests.
+
+### 11.3 Validation finale
+
+La validation du module reposera sur la réussite des tests fonctionnels, la vérification des règles de gestion, la compilation du projet et le contrôle de la cohérence entre le code et le document de conception.
