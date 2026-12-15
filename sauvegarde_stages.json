@@ -18,6 +18,13 @@
             "id": 7,
             "nom": "mo",
             "tel": "58222"
+        },
+        {
+            "adresse": "kl",
+            "email": "k@m.ml",
+            "id": 2,
+            "nom": "lk",
+            "tel": "55"
         }
     ],
     "stages": []
