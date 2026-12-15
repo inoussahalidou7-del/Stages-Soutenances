@@ -1,5 +1,6 @@
 #include "uincampus/stages/persistance.hpp"
 #include <fstream>
+#include <stdexcept>
 
 namespace uin::stages {
 
@@ -49,5 +50,27 @@ namespace uin::stages {
         for (const auto& item : j.at("organismes")) gestionnaire.ajouterOrganisme(item.get<OrganismeAccueil>());
         for (const auto& item : j.at("conventions")) gestionnaire.ajouterConvention(item.get<ConventionStage>());
         for (const auto& item : j.at("stages")) gestionnaire.ajouterStage(item.get<Stage>());
+    }
+
+    void exporterConventionsCSV(const GestionnaireStage& gestionnaire, const std::string& chemin) {
+        std::ofstream fichier(chemin, std::ios::binary);
+        if (!fichier.is_open()) { throw std::runtime_error("Impossible d'ouvrir le fichier CSV : " + chemin);
+        }
+
+        // BOM pour Excel français
+        fichier << "\xEF\xBB\xBF";
+
+        fichier << "id;id_etudiant;id_organisme;id_tuteur;id_enseignant;sujet;date_debut;date_fin\n";
+
+        for (const auto& c : gestionnaire.conventions()) {
+            fichier << c.identifiant() << ';'
+                << c.idEtudiant() << ';'
+                << c.idOrganisme() << ';'
+                << c.idTuteur() << ';'
+                << c.idEnseignantEncadrant() << ';'
+                << c.sujet() << ';'
+                << c.dateDebut() << ';'
+                << c.dateFin() << '\n';
+        }
     }
 }

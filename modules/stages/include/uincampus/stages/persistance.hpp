@@ -20,4 +20,5 @@ namespace uin::stages {
     // Persistance globale
     void sauvegarderDonnees(const GestionnaireStage& gestionnaire, const std::string& chemin);
     void chargerDonnees(GestionnaireStage& gestionnaire, const std::string& chemin);
+    void exporterConventionsCSV(const GestionnaireStage& gestionnaire, const std::string& chemin);
 }
