@@ -12,6 +12,9 @@ add_library(uincampus_stages
     src/stage.cpp
     src/offre_stage.cpp
     src/convention.cpp
+    src/jury.cpp
+    src/soutenance.cpp
+    src/service_planning.cpp
     src/persistance.cpp
 )
 
@@ -54,5 +57,17 @@ if(BUILD_TESTING)
         PRIVATE uincampus_stages uincampus_options
     )
     add_test(NAME test_offre_stage COMMAND test_offre_stage)
+
+    add_executable(test_jury tests/test_jury.cpp)
+    target_link_libraries(test_jury PRIVATE uincampus_stages uincampus_options)
+    add_test(NAME test_jury COMMAND test_jury)
+
+    add_executable(test_soutenance tests/test_soutenance.cpp)
+    target_link_libraries(test_soutenance PRIVATE uincampus_stages uincampus_options)
+    add_test(NAME test_soutenance COMMAND test_soutenance)
+
+    add_executable(test_service_planning tests/test_service_planning.cpp)
+    target_link_libraries(test_service_planning PRIVATE uincampus_stages uincampus_options)
+    add_test(NAME test_service_planning COMMAND test_service_planning)
 
 endif()
