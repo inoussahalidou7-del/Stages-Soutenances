@@ -1,5 +1,6 @@
 #include "uincampus/stages/persistance.hpp"
 #include <fstream>
+#include <stdexcept>
 
 namespace uin::stages {
 
@@ -31,23 +32,91 @@ namespace uin::stages {
     // --- Persistance Globale ---
     void sauvegarderDonnees(const GestionnaireStage& gestionnaire, const std::string& chemin) {
         nlohmann::json j;
+        j["version"] = 1;
         j["organismes"] = gestionnaire.organismes();
         j["conventions"] = gestionnaire.conventions();
         j["stages"] = gestionnaire.stages();
 
-        std::ofstream fichier(chemin);
-        if (!fichier.is_open()) throw std::runtime_error("Impossible d'ouvrir le fichier en ecriture.");
-        fichier << j.dump(4);
+        const std::string tmp = chemin + ".tmp";
+        {
+            std::ofstream f(tmp);
+            if (!f.is_open())
+                throw std::runtime_error("Impossible d'ouvrir : " + tmp);
+            f << j.dump(4);
+            if (!f) {
+                std::filesystem::remove(tmp);
+                throw std::runtime_error("Echec d'ecriture : " + tmp);
+            }
+        }
+        std::filesystem::rename(tmp, chemin);
     }
+    void chargerDonnees(GestionnaireStage& gestionnaire,  const std::string& chemin) {
+        std::ifstream fichier(chemin, std::ios::binary);
+        if (!fichier.is_open()) {
+            throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+        }
 
-    void chargerDonnees(GestionnaireStage& gestionnaire, const std::string& chemin) {
-        std::ifstream fichier(chemin);
-        if (!fichier.is_open()) throw std::runtime_error("Impossible d'ouvrir le fichier en lecture.");
         nlohmann::json j;
-        fichier >> j;
+        try {
+            fichier >> j;
+        } catch (const std::exception& e) {
+            throw std::runtime_error(
+                "JSON invalide dans " + chemin + " : " + e.what());
+        }
 
-        for (const auto& item : j.at("organismes")) gestionnaire.ajouterOrganisme(item.get<OrganismeAccueil>());
-        for (const auto& item : j.at("conventions")) gestionnaire.ajouterConvention(item.get<ConventionStage>());
-        for (const auto& item : j.at("stages")) gestionnaire.ajouterStage(item.get<Stage>());
+        if (!j.contains("version") || !j.at("version").is_number_integer()) {
+            throw std::runtime_error(
+                "Version absente ou invalide dans " + chemin);
+        }
+        if (j.at("version").get<int>() != 1) {
+            throw std::runtime_error(
+                "Version non supportee dans " + chemin);
+        }
+        if (!j.contains("organismes") || !j.contains("conventions") ||
+            !j.contains("stages")) {
+            throw std::runtime_error(
+                "Sections manquantes dans " + chemin);
+        }
+
+        std::vector<OrganismeAccueil> organismes;
+        std::vector<ConventionStage> conventions;
+        std::vector<Stage> stages;
+
+        try {
+            for (const auto& o : j.at("organismes"))
+                organismes.push_back(o.get<OrganismeAccueil>());
+            for (const auto& c : j.at("conventions"))
+                conventions.push_back(c.get<ConventionStage>());
+            for (const auto& s : j.at("stages"))
+                stages.push_back(s.get<Stage>());
+        } catch (const std::exception& e) {
+            throw std::runtime_error(
+                "Donnees invalides dans " + chemin + " : " + e.what());
+        }
+
+        for (const auto& o : organismes) gestionnaire.ajouterOrganisme(o);
+        for (const auto& c : conventions) gestionnaire.ajouterConvention(c);
+        for (const auto& s : stages) gestionnaire.ajouterStage(s);
+    }
+    void exporterConventionsCSV(const GestionnaireStage& gestionnaire, const std::string& chemin) {
+        std::ofstream fichier(chemin, std::ios::binary);
+        if (!fichier.is_open()) { throw std::runtime_error("Impossible d'ouvrir le fichier CSV : " + chemin);
+        }
+
+        // BOM pour Excel français
+        fichier << "\xEF\xBB\xBF";
+
+        fichier << "id;id_etudiant;id_organisme;id_tuteur;id_enseignant;sujet;date_debut;date_fin\n";
+
+        for (const auto& c : gestionnaire.conventions()) {
+            fichier << c.identifiant() << ';'
+                << c.idEtudiant() << ';'
+                << c.idOrganisme() << ';'
+                << c.idTuteur() << ';'
+                << c.idEnseignantEncadrant() << ';'
+                << c.sujet() << ';'
+                << c.dateDebut() << ';'
+                << c.dateFin() << '\n';
+        }
     }
 }

@@ -159,6 +159,8 @@ int main() {
         std::cout << "2. Ajouter une convention de stage\n";
         std::cout << "3. Afficher les organismes\n";
         std::cout << "4. Afficher les conventions\n";
+        std::cout << "5. Exporter les conventions en CSV\n";
+        std::cout << "6. Afficher un rapport de synthese\n";
         std::cout << "0. Quitter et sauvegarder\n";
        
         choix = lireEntier("Votre choix : ");
@@ -218,6 +220,22 @@ int main() {
                         std::cout << "ID: " << c.identifiant() << " | Sujet: " << c.sujet() << " | Etudiant: " << c.idEtudiant() << "\n";
                     }
                 }
+                break;
+            }
+            case 5: {
+                try {
+                    uin::stages::exporterConventionsCSV(gestionnaire, "conventions.csv");
+                    std::cout << "Export CSV reussi : conventions.csv\n";
+                } catch (const std::exception& e) {
+                    std::cout << "Erreur : " << e.what() << "\n";
+                }
+                break;
+            }
+            case 6: {
+                std::cout << "\n--- Rapport de synthese ---\n";
+                std::cout << "Organismes : " << gestionnaire.organismes().size() << "\n";
+                std::cout << "Conventions : " << gestionnaire.conventions().size() << "\n";
+                std::cout << "Stages : " << gestionnaire.stages().size() << "\n";
                 break;
             }
             case 0:
