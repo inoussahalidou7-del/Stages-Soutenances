@@ -39,7 +39,7 @@ target_link_libraries(uin-stages PRIVATE
 if(UINCAMPUS_BUILD_TESTS)
     add_executable(uincampus_stages_tests
         tests/test_stage.cpp
-        tests/test_convention.cpp
+        tests/test_convention_stage.cpp
         tests/test_persistance.cpp)
        
     target_link_libraries(uincampus_stages_tests PRIVATE
