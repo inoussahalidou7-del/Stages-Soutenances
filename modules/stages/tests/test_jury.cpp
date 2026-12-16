@@ -1,5 +1,4 @@
 #include "uincampus/stages/jury.hpp"
-
 #include <cassert>
 #include <sstream>
 #include <stdexcept>

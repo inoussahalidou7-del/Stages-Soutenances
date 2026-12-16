@@ -1,5 +1,4 @@
 #include "uincampus/stages/jury.hpp"
-
 #include <cmath>
 #include <ostream>
 #include <stdexcept>

@@ -1,5 +1,5 @@
 #include "uincampus/stages/offre_stage.hpp"
-
+#include "uincampus/stages/organisme_accueil.hpp"
 #include <cassert>
 #include <stdexcept>
 #include <iostream>
@@ -8,10 +8,12 @@ using namespace uin::stages;
 
 int main()
 {
-    Organisme organisme(
+    OrganismeAccueil organisme(
+        1,
         "SONITEL",
         "Niamey",
-        "Telecommunications"
+        "80000000",
+        "contact@sonitel.ne"
     );
 
     OffreStage offre(

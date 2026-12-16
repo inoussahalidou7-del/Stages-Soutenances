@@ -1,5 +1,4 @@
 #include "uincampus/stages/soutenance.hpp"
-
 #include <cmath>
 #include <stdexcept>
 #include <utility>

@@ -1,12 +1,12 @@
 #include "uincampus/stages/offre_stage.hpp"
-
+#include "uincampus/stages/organisme_accueil.hpp"
 #include <stdexcept>
 #include <utility>
 
 namespace uin::stages {
 
 OffreStage::OffreStage(std::string titre, std::string description,
-                       Organisme organisme)
+                       OrganismeAccueil organisme)
     : titre_(std::move(titre)),
       description_(std::move(description)),
       organisme_(std::move(organisme))
@@ -30,7 +30,7 @@ const std::string& OffreStage::description() const noexcept
     return description_;
 }
 
-const Organisme& OffreStage::organisme() const noexcept
+const OrganismeAccueil& OffreStage::organisme() const noexcept
 {
     return organisme_;
 }

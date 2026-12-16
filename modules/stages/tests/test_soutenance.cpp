@@ -1,5 +1,4 @@
 #include "uincampus/stages/soutenance.hpp"
-
 #include <cassert>
 #include <stdexcept>
 
