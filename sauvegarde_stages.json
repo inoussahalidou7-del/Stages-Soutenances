@@ -1,31 +1,6 @@
 {
-    "conventions": [
-        {
-            "debut": "2026-12-01",
-            "fin": "2026-12-25",
-            "id": 85,
-            "id_ens": 12,
-            "id_etudiant": "inf",
-            "id_organisme": 7,
-            "id_tuteur": 25,
-            "sujet": "math"
-        }
-    ],
-    "organismes": [
-        {
-            "adresse": "ok",
-            "email": "jjhh@koo.mo",
-            "id": 7,
-            "nom": "mo",
-            "tel": "58222"
-        },
-        {
-            "adresse": "kl",
-            "email": "k@m.ml",
-            "id": 2,
-            "nom": "lk",
-            "tel": "55"
-        }
-    ],
-    "stages": []
+    "conventions": [],
+    "organismes": [],
+    "stages": [],
+    "version": 1
 }

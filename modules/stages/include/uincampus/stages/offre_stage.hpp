@@ -4,6 +4,10 @@
 
 namespace uin::stages {
 
+/**
+* @brief Représente une offre de stage publiée par un organisme d'accueil.
+* Invariant : le titre et la description ne peuvent pas être vides.
+*/
 class OffreStage {
 private:
     std::string titre_;

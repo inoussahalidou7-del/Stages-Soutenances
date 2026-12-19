@@ -6,6 +6,10 @@
 
 namespace uin::stages {
 
+/**
+* @brief Centralise les organismes, conventions et stages du module.
+* Responsabilités : ajout des entités et accès en lecture aux collections.
+*/
 class GestionnaireStage {
 private:
     std::vector<OrganismeAccueil> organismes_;

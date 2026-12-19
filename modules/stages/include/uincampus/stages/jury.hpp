@@ -4,6 +4,11 @@
 
 namespace uin::stages {
 
+/**
+* @brief Représente le jury chargé d'évaluer une soutenance.
+* Invariant : le président doit avoir un grade suffisant, et l'encadrant
+* ne peut pas être président du jury.
+*/
 class Jury {
 private:
     std::string president_;
