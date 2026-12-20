@@ -1,5 +1,6 @@
 # Repertoires de construction
 build/
+build.log
 cmake-build-*/
 out/
 # Fichiers generes
