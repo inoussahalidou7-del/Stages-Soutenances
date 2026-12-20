@@ -4,6 +4,10 @@ cmake-build-*/
 out/
 # Fichiers generes
 compile_commands.json
+sauvegarde_stages.json
+sauvegarde_stages.json.tmp
+conventions.csv 
+*.json.tmp
 *.o
 *.obj
 *.a
@@ -14,3 +18,4 @@ compile_commands.json
 # Caches des outils
 .cache/
 .idea/
+.vscode/
