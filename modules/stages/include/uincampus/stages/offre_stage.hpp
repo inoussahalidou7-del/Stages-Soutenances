@@ -1,4 +1,5 @@
 #pragma once
+#include <ostream>
 #include <string>
 #include "uincampus/stages/organisme_accueil.hpp"
 
@@ -22,6 +23,10 @@ public:
     const std::string& titre() const noexcept;
     const std::string& description() const noexcept;
     const OrganismeAccueil& organisme() const noexcept;
+
+    bool operator==(const OffreStage& autre) const;
+
+    friend std::ostream& operator<<(std::ostream& os, const OffreStage& o);
 };
 
 }

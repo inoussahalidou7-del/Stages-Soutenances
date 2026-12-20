@@ -25,5 +25,24 @@ namespace uin::stages {
     const std::vector<Stage>& GestionnaireStage::stages() const {
         return stages_;
     }
+    std::optional<OrganismeAccueil>
+    GestionnaireStage::trouverOrganisme(int identifiant) const {
+        for (const auto& o : organismes_) {
+            if (o.identifiant() == identifiant) {
+               return o;
+            }
+        }
+        return std::nullopt;
+    }
+
+    std::optional<Stage>
+    GestionnaireStage::trouverStage(int identifiant) const {
+        for (const auto& s : stages_) {
+            if (s.identifiant() == identifiant) {
+               return s;
+            }
+        }
+        return std::nullopt;
+    }
 
 } // namespace uin::stages

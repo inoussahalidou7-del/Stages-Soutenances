@@ -39,6 +39,8 @@ public:
     const std::vector<OffreStage>& offres() const { return offres_; }
     const std::vector<Jury>& jurys() const { return jurys_; }
     const std::vector<Soutenance>& soutenances() const { return soutenances_; }
+    std::optional<OrganismeAccueil> trouverOrganisme(int identifiant) const;
+    std::optional<Stage> trouverStage(int identifiant) const;
 };
 
 } // namespace uin::stages
