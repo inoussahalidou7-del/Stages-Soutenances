@@ -136,6 +136,21 @@ Méthodes proposées :
 - Modifier une programmation
 - Vérifier les conflits
 
+### 5.7 Services Techniques
+#### Persistance
+
+La persistance n'est pas une classe : elle est assurée par des fonctions libres déclarées dans
+include/uincampus/stages/persistance.hpp et implémentées dans src/persistance.cpp, dans le namespace uin::stages. Ce choix évite d'introduire un état inutile (aucun attribut) et correspond à la couche « Services du module ».
+| Fonction | Rôle | Exigence |
+|---|---|---|
+| to_json / from_json | Sérialisation / désérialisation de OrganismeAccueil, ConventionStage, Stage | EF-C02 |
+| sauvegarderDonnees(const GestionnaireStage&, const std::string&) | Écrit un JSON versionné (version: 1) via un fichier .tmp puis renommage atomique | EF-C02, EF-C04 |
+| chargerDonnees(GestionnaireStage&, const std::string&) | Vérifie la version, charge les sections, lève une exception claire en cas d'erreur | EF-C01, EF-C03 |
+|exporterConventionsCSV(const GestionnaireStage&, const std::string&)| Export CSV avec BOM UTF-8 et séparateur ';' | EF-C06 |
+
+- **Garantie de sûreté** : un échec de sauvegarde ne détruit jamais le fichier existant
+(écriture dans 'chemin + ".tmp"', puis std::filesystem::rename).
+
 ## 6. Relations entre les classes
 
 Les principales relations envisagées sont les suivantes :

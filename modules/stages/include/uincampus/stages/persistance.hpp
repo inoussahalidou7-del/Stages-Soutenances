@@ -17,6 +17,18 @@ namespace uin::stages {
     void to_json(nlohmann::json& j, const Stage& s);
     void from_json(const nlohmann::json& j, Stage& s);
 
+    // OffreStage
+    void to_json(nlohmann::json& j, const OffreStage& o);
+    void from_json(const nlohmann::json& j, OffreStage& o);
+
+    // Jury
+    void to_json(nlohmann::json& j, const Jury& jr);
+    void from_json(const nlohmann::json& j, Jury& jr);
+
+    // Soutenance
+    void to_json(nlohmann::json& j, const Soutenance& s);
+    void from_json(const nlohmann::json& j, Soutenance& s);
+
     // Persistance globale
     void sauvegarderDonnees(const GestionnaireStage& gestionnaire, const std::string& chemin);
     void chargerDonnees(GestionnaireStage& gestionnaire, const std::string& chemin);
