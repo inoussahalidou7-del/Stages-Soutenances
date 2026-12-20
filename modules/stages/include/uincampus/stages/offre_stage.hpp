@@ -15,6 +15,7 @@ private:
     OrganismeAccueil organisme_;
 
 public:
+    OffreStage()=default;
     OffreStage(std::string titre, std::string description,
                OrganismeAccueil organisme);
 

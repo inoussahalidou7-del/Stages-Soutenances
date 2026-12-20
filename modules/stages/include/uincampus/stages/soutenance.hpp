@@ -18,6 +18,7 @@ private:
     double note_;
 
 public:
+    Soutenance()=default;
     Soutenance(std::string sujet,
                std::string date,
                std::string heure,

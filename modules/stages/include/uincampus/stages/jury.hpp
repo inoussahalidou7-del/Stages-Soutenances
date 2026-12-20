@@ -18,6 +18,7 @@ private:
     double grade_minimum_;
 
 public:
+    Jury()=default;
     Jury(std::string president,
          double grade_president,
          std::string rapporteur,
