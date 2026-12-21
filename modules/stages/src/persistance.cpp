@@ -59,7 +59,7 @@ namespace uin::stages {
         {"grade_president", jr.gradePresident()},
         {"rapporteur", jr.rapporteur()},         
         {"encadrant", jr.encadrant()},  
-        {"grade minimum", jr.gradeMinimum()}           
+        {"grade_minimum", jr.gradeMinimum()}           
         };
     }
     void from_json(const nlohmann::json& j, Jury& jr) {
