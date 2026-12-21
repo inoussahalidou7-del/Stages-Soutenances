@@ -23,6 +23,7 @@ add_library(uincampus_stages
     src/offre_stage.cpp
     src/soutenance.cpp
     src/jury.cpp
+    src/service_planning.cpp
 )
 
 target_include_directories(uincampus_stages PUBLIC include)
@@ -47,21 +48,31 @@ if(UINCAMPUS_BUILD_TESTS)
         uincampus_options
         nlohmann_json::nlohmann_json
         GTest::gtest_main
-        GTest::gmock)
-       
+        GTest::gmock
+    )
+
     include(GoogleTest)
     gtest_discover_tests(uincampus_stages_tests)
-    
+
     add_executable(test_offre_stage tests/test_offre_stage.cpp)
     target_link_libraries(test_offre_stage PRIVATE
-        uincampus_stages uincampus_options nlohmann_json::nlohmann_json)
+        uincampus_stages uincampus_options nlohmann_json::nlohmann_json
+    )
 
     add_executable(test_jury tests/test_jury.cpp)
     target_link_libraries(test_jury PRIVATE
-        uincampus_stages uincampus_options nlohmann_json::nlohmann_json)
+        uincampus_stages uincampus_options nlohmann_json::nlohmann_json
+    )
 
     add_executable(test_soutenance tests/test_soutenance.cpp)
     target_link_libraries(test_soutenance PRIVATE
-        uincampus_stages uincampus_options nlohmann_json::nlohmann_json)
+        uincampus_stages uincampus_options nlohmann_json::nlohmann_json
+    )
+
+    add_executable(test_service_planning tests/test_service_planning.cpp)
+    target_link_libraries(test_service_planning PRIVATE
+        uincampus_stages uincampus_options
+    )
+    add_test(NAME test_service_planning COMMAND test_service_planning)
 
 endif()

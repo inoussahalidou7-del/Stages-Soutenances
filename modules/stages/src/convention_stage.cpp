@@ -8,7 +8,7 @@ namespace uin::stages {
         : identifiant_(identifiant), id_etudiant_(std::move(id_etudiant)), id_organisme_(id_organisme),
           id_tuteur_(id_tuteur), id_enseignant_encadrant_(id_enseignant_encadrant),
           sujet_(std::move(sujet)), date_debut_(std::move(date_debut)), date_fin_(std::move(date_fin)) {
-       
+
         if (sujet_.empty()) {
             throw std::invalid_argument("Le sujet de la convention ne peut pas etre vide.");
         }

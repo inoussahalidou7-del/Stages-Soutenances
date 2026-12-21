@@ -12,10 +12,10 @@ TEST(TestPersistance, SauvegardeEtRechargement) {
    
     std::string chemin = "test_donnees.json";
     uin::stages::sauvegarderDonnees(gestionnaire, chemin);
-   
+
     uin::stages::GestionnaireStage recharge;
     uin::stages::chargerDonnees(recharge, chemin);
-   
+
     // EXPECT_EQ vérifie l'égalité
     EXPECT_EQ(recharge.organismes().size(), 1u);
     EXPECT_EQ(recharge.offres().size(), 1u);
