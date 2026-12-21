@@ -1,6 +1,7 @@
 #include "uincampus/stages/jury.hpp"
 #include <cassert>
 #include <sstream>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 
@@ -28,6 +29,8 @@ int main() {
     std::ostringstream sortie;
     sortie << jury;
     assert(sortie.str().find("Professeur A") != std::string::npos);
+    std::cout << "Tous les tests Jury sont reussis.\n";
+
 
     return 0;
 }

@@ -1,6 +1,8 @@
 #include "uincampus/stages/soutenance.hpp"
 #include <cassert>
 #include <stdexcept>
+#include <iostream>
+
 
 using namespace uin::stages;
 
@@ -26,6 +28,6 @@ int main() {
         soutenance.enregistrerNote(25.0);
         assert(false);
     } catch (const std::invalid_argument&) {}
-
+    std::cout << "Tous les tests Soutenance sont reussis.\n";
     return 0;
 }

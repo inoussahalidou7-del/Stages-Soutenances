@@ -4,6 +4,10 @@
 
 namespace uin::stages {
 
+/**
+* @brief Représente une séance de soutenance (date, heure, salle, jury, note).
+* Invariant : la note enregistrée doit être comprise entre 0 et 20.
+*/
 class Soutenance {
 private:
     std::string sujet_;
@@ -14,6 +18,7 @@ private:
     double note_;
 
 public:
+    Soutenance()=default;
     Soutenance(std::string sujet,
                std::string date,
                std::string heure,
