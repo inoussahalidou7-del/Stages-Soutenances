@@ -209,6 +209,7 @@ Les choix de conception et les relations entre les classes seront validés avec 
 
 Le diagramme suivant présente les principales classes envisagées pour le module Stages et Soutenances ainsi que leurs relations.
 
+```mermaid
 classDiagram
     direction TB
 
