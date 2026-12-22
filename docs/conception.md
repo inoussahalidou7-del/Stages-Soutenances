@@ -209,28 +209,189 @@ Les choix de conception et les relations entre les classes seront validés avec 
 
 Le diagramme suivant présente les principales classes envisagées pour le module Stages et Soutenances ainsi que leurs relations.
 
-```mermaid
 classDiagram
-    OrganismeAccueil "1" --> "0..*" OffreStage : propose
-    OrganismeAccueil "1" --> "0..*" ConventionStage : accueille
-    ConventionStage "1" --> "1" Stage : concerne
-    Jury "1" --> "0..*" Soutenance : évalue
-    ServicePlanning --> Soutenance : planifie
-    GestionnaireStage --> OrganismeAccueil : gère
-    GestionnaireStage --> OffreStage : gère
-    GestionnaireStage --> ConventionStage : gère
+    direction TB
 
-    class OrganismeAccueil
-    class OffreStage
-    class ConventionStage
-    class Stage
-    class Jury
-    class Soutenance
-    class GestionnaireStage
-    class ServicePlanning
-```
+    class OrganismeAccueil {
+        -int identifiant_
+        -string nom_
+        -string adresse_
+        -string telephone_
+        -string email_
+        +OrganismeAccueil() = default
+        +OrganismeAccueil(int id, string nom, string adresse, string telephone, string email)
+        +identifiant() int
+        +nom() string
+        +adresse() string
+        +telephone() string
+        +email() string
+        +operator==(const OrganismeAccueil&) bool
+    }
 
-Ce diagramme est une première proposition. Il devra être adapté après vérification des classes existantes dans UIN-Campus et validation par le groupe.
+    class OffreStage {
+        -string titre_
+        -string description_
+        -OrganismeAccueil organisme_
+        +OffreStage() = default
+        +OffreStage(string titre, string description, OrganismeAccueil organisme)
+        +titre() string
+        +description() string
+        +organisme() OrganismeAccueil
+        +operator==(const OffreStage&) bool
+        +operator<<(ostream&, const OffreStage&) ostream&
+    }
+
+    class ConventionStage {
+        -int identifiant_
+        -string id_etudiant_
+        -int id_organisme_
+        -int id_tuteur_
+        -int id_enseignant_encadrant_
+        -string sujet_
+        -string date_debut_
+        -string date_fin_
+        +ConventionStage() = default
+        +ConventionStage(int id, string id_etudiant, int id_organisme, int id_tuteur, int id_enseignant_encadrant, string sujet, string date_debut, string date_fin)
+        +identifiant() int
+        +idEtudiant() string
+        +idOrganisme() int
+        +idTuteur() int
+        +idEnseignantEncadrant() int
+        +sujet() string
+        +dateDebut() string
+        +dateFin() string
+    }
+
+    class Stage {
+        -int identifiant_
+        -int id_convention_
+        -EtatStage etat_
+        -string date_debut_
+        -string date_fin_
+        +Stage() = default
+        +Stage(int id, int id_convention, EtatStage etat, string date_debut, string date_fin)
+        +identifiant() int
+        +idConvention() int
+        +etat() EtatStage
+        +dateDebut() string
+        +dateFin() string
+        +changerEtat(EtatStage)
+    }
+
+    class EtatStage {
+        <<enumeration>>
+        Propose
+        ConventionSignee
+        EnCours
+        Soutenu
+        Valide
+    }
+
+    class Jury {
+        -string president_
+        -double grade_president_
+        -string rapporteur_
+        -string encadrant_
+        -double grade_minimum_
+        +Jury() = default
+        +Jury(string president, double grade_president, string rapporteur, string encadrant, double grade_minimum)
+        +president() string
+        +rapporteur() string
+        +encadrant() string
+        +gradePresident() double
+        +gradeMinimum() double
+        +operator==(const Jury&) bool
+        +operator<<(ostream&, const Jury&) ostream&
+    }
+
+    class Soutenance {
+        -string sujet_
+        -string date_
+        -string heure_
+        -string salle_
+        -Jury jury_
+        -double note_
+        +Soutenance() = default
+        +Soutenance(string sujet, string date, string heure, string salle, Jury jury)
+        +sujet() string
+        +date() string
+        +heure() string
+        +salle() string
+        +jury() Jury
+        +note() double
+        +enregistrerNote(double)
+    }
+
+    class GestionnaireStage {
+        -vector~OrganismeAccueil~ organismes_
+        -vector~ConventionStage~ conventions_
+        -vector~Stage~ stages_
+        -vector~OffreStage~ offres_
+        -vector~Jury~ jurys_
+        -vector~Soutenance~ soutenances_
+        +ajouterOrganisme(OrganismeAccueil)
+        +ajouterConvention(ConventionStage)
+        +ajouterStage(Stage)
+        +ajouterOffre(OffreStage)
+        +ajouterJury(Jury)
+        +ajouterSoutenance(Soutenance)
+        +organismes() vector~OrganismeAccueil~
+        +conventions() vector~ConventionStage~
+        +stages() vector~Stage~
+        +offres() vector~OffreStage~
+        +jurys() vector~Jury~
+        +soutenances() vector~Soutenance~
+        +trouverOrganisme(int) optional~OrganismeAccueil~
+        +trouverStage(int) optional~Stage~
+    }
+
+    class ServicePlanning {
+        +verifierConflit(Soutenance, vector~Soutenance~) bool
+        +planifier(Soutenance, vector~Soutenance~) bool
+    }
+
+    class Persistance {
+        <<service>>
+        +to_json(json&, OrganismeAccueil)
+        +from_json(json&, OrganismeAccueil&)
+        +to_json(json&, OffreStage)
+        +from_json(json&, OffreStage&)
+        +to_json(json&, ConventionStage)
+        +from_json(json&, ConventionStage&)
+        +to_json(json&, Stage)
+        +from_json(json&, Stage&)
+        +to_json(json&, Jury)
+        +from_json(json&, Jury&)
+        +to_json(json&, Soutenance)
+        +from_json(json&, Soutenance&)
+        +sauvegarderDonnees(GestionnaireStage, string)
+        +chargerDonnees(GestionnaireStage&, string)
+        +exporterConventionsCSV(GestionnaireStage, string)
+    }
+
+    %% Relations
+    OrganismeAccueil "1" <-- "*" OffreStage : propose
+    OrganismeAccueil "1" <-- "*" ConventionStage : accueille
+    ConventionStage "1" <-- "0..1" Stage : concerne
+    Stage --> EtatStage
+    Jury "1" <-- "*" Soutenance : évalue
+    ServicePlanning ..> Soutenance : planifie
+
+    GestionnaireStage o-- "*" OrganismeAccueil
+    GestionnaireStage o-- "*" ConventionStage
+    GestionnaireStage o-- "*" Stage
+    GestionnaireStage o-- "*" OffreStage
+    GestionnaireStage o-- "*" Jury
+    GestionnaireStage o-- "*" Soutenance
+
+    Persistance ..> GestionnaireStage : sérialise
+    Persistance ..> OffreStage
+    Persistance ..> Jury
+    Persistance ..> Soutenance
+    Persistance ..> ConventionStage
+    Persistance ..> Stage
+    Persistance ..> OrganismeAccueil
+
 ## 11. Plan de tests et de validation
 
 Les tests permettront de vérifier le bon fonctionnement du module Stages et Soutenances ainsi que le respect des règles de gestion.
