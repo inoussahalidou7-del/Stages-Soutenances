@@ -214,69 +214,44 @@ classDiagram
     direction TB
 
     class OrganismeAccueil {
-        -int identifiant_
-        -string nom_
-        -string adresse_
-        -string telephone_
-        -string email_
-        +OrganismeAccueil() = default
-        +OrganismeAccueil(int id, string nom, string adresse, string telephone, string email)
+        -int identifiant
+        -string nom
+        -string adresse
+        -string telephone
+        -string email
         +identifiant() int
         +nom() string
         +adresse() string
         +telephone() string
         +email() string
-        +operator==(const OrganismeAccueil&) bool
     }
 
     class OffreStage {
-        -string titre_
-        -string description_
-        -OrganismeAccueil organisme_
-        +OffreStage() = default
-        +OffreStage(string titre, string description, OrganismeAccueil organisme)
+        -string titre
+        -string description
+        -OrganismeAccueil organisme
         +titre() string
         +description() string
         +organisme() OrganismeAccueil
-        +operator==(const OffreStage&) bool
-        +operator<<(ostream&, const OffreStage&) ostream&
     }
 
     class ConventionStage {
-        -int identifiant_
-        -string id_etudiant_
-        -int id_organisme_
-        -int id_tuteur_
-        -int id_enseignant_encadrant_
-        -string sujet_
-        -string date_debut_
-        -string date_fin_
-        +ConventionStage() = default
-        +ConventionStage(int id, string id_etudiant, int id_organisme, int id_tuteur, int id_enseignant_encadrant, string sujet, string date_debut, string date_fin)
-        +identifiant() int
-        +idEtudiant() string
-        +idOrganisme() int
-        +idTuteur() int
-        +idEnseignantEncadrant() int
-        +sujet() string
-        +dateDebut() string
-        +dateFin() string
+        -int identifiant
+        -string id_etudiant
+        -int id_organisme
+        -int id_tuteur
+        -int id_enseignant_encadrant
+        -string sujet
+        -string date_debut
+        -string date_fin
     }
 
     class Stage {
-        -int identifiant_
-        -int id_convention_
-        -EtatStage etat_
-        -string date_debut_
-        -string date_fin_
-        +Stage() = default
-        +Stage(int id, int id_convention, EtatStage etat, string date_debut, string date_fin)
-        +identifiant() int
-        +idConvention() int
-        +etat() EtatStage
-        +dateDebut() string
-        +dateFin() string
-        +changerEtat(EtatStage)
+        -int identifiant
+        -int id_convention
+        -EtatStage etat
+        -string date_debut
+        -string date_fin
     }
 
     class EtatStage {
@@ -289,93 +264,41 @@ classDiagram
     }
 
     class Jury {
-        -string president_
-        -double grade_president_
-        -string rapporteur_
-        -string encadrant_
-        -double grade_minimum_
-        +Jury() = default
-        +Jury(string president, double grade_president, string rapporteur, string encadrant, double grade_minimum)
-        +president() string
-        +rapporteur() string
-        +encadrant() string
-        +gradePresident() double
-        +gradeMinimum() double
-        +operator==(const Jury&) bool
-        +operator<<(ostream&, const Jury&) ostream&
+        -string president
+        -double grade_president
+        -string rapporteur
+        -string encadrant
+        -double grade_minimum
     }
 
     class Soutenance {
-        -string sujet_
-        -string date_
-        -string heure_
-        -string salle_
-        -Jury jury_
-        -double note_
-        +Soutenance() = default
-        +Soutenance(string sujet, string date, string heure, string salle, Jury jury)
-        +sujet() string
-        +date() string
-        +heure() string
-        +salle() string
-        +jury() Jury
-        +note() double
-        +enregistrerNote(double)
+        -string sujet
+        -string date
+        -string heure
+        -string salle
+        -Jury jury
+        -double note
     }
 
     class GestionnaireStage {
-        -vector~OrganismeAccueil~ organismes_
-        -vector~ConventionStage~ conventions_
-        -vector~Stage~ stages_
-        -vector~OffreStage~ offres_
-        -vector~Jury~ jurys_
-        -vector~Soutenance~ soutenances_
-        +ajouterOrganisme(OrganismeAccueil)
-        +ajouterConvention(ConventionStage)
-        +ajouterStage(Stage)
-        +ajouterOffre(OffreStage)
-        +ajouterJury(Jury)
-        +ajouterSoutenance(Soutenance)
-        +organismes() vector~OrganismeAccueil~
-        +conventions() vector~ConventionStage~
-        +stages() vector~Stage~
-        +offres() vector~OffreStage~
-        +jurys() vector~Jury~
-        +soutenances() vector~Soutenance~
-        +trouverOrganisme(int) optional~OrganismeAccueil~
-        +trouverStage(int) optional~Stage~
+        -OrganismeAccueil organismes
+        -ConventionStage conventions
+        -Stage stages
+        -OffreStage offres
+        -Jury jurys
+        -Soutenance soutenances
     }
 
     class ServicePlanning {
-        +verifierConflit(Soutenance, vector~Soutenance~) bool
-        +planifier(Soutenance, vector~Soutenance~) bool
+        +verifierConflit() bool
+        +planifier() bool
     }
 
-    class Persistance {
-        <<service>>
-        +to_json(json&, OrganismeAccueil)
-        +from_json(json&, OrganismeAccueil&)
-        +to_json(json&, OffreStage)
-        +from_json(json&, OffreStage&)
-        +to_json(json&, ConventionStage)
-        +from_json(json&, ConventionStage&)
-        +to_json(json&, Stage)
-        +from_json(json&, Stage&)
-        +to_json(json&, Jury)
-        +from_json(json&, Jury&)
-        +to_json(json&, Soutenance)
-        +from_json(json&, Soutenance&)
-        +sauvegarderDonnees(GestionnaireStage, string)
-        +chargerDonnees(GestionnaireStage&, string)
-        +exporterConventionsCSV(GestionnaireStage, string)
-    }
-
-    %% Relations
     OrganismeAccueil "1" <-- "*" OffreStage : propose
     OrganismeAccueil "1" <-- "*" ConventionStage : accueille
     ConventionStage "1" <-- "0..1" Stage : concerne
     Stage --> EtatStage
-    Jury "1" <-- "*" Soutenance : évalue
+    Jury "1" <-- "*" Soutenance : evalue
     ServicePlanning ..> Soutenance : planifie
 
     GestionnaireStage o-- "*" OrganismeAccueil
@@ -385,13 +308,6 @@ classDiagram
     GestionnaireStage o-- "*" Jury
     GestionnaireStage o-- "*" Soutenance
 
-    Persistance ..> GestionnaireStage : sérialise
-    Persistance ..> OffreStage
-    Persistance ..> Jury
-    Persistance ..> Soutenance
-    Persistance ..> ConventionStage
-    Persistance ..> Stage
-    Persistance ..> OrganismeAccueil
 
 ## 11. Plan de tests et de validation
 
