@@ -307,8 +307,7 @@ classDiagram
     GestionnaireStage o-- "*" OffreStage
     GestionnaireStage o-- "*" Jury
     GestionnaireStage o-- "*" Soutenance
-
-
+```
 ## 11. Plan de tests et de validation
 
 Les tests permettront de vérifier le bon fonctionnement du module Stages et Soutenances ainsi que le respect des règles de gestion.
