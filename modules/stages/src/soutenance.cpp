@@ -5,11 +5,7 @@
 
 namespace uin::stages {
 
-Soutenance::Soutenance(std::string sujet,
-                       std::string date,
-                       std::string heure,
-                       std::string salle,
-                       Jury jury)
+Soutenance::Soutenance(std::string sujet, std::string date, std::string heure, std::string salle, Jury jury)
     : sujet_(std::move(sujet)),
       date_(std::move(date)),
       heure_(std::move(heure)),
@@ -23,25 +19,11 @@ Soutenance::Soutenance(std::string sujet,
     }
 }
 
-const std::string& Soutenance::sujet() const {
-    return sujet_;
-}
-
-const std::string& Soutenance::date() const {
-    return date_;
-}
-
-const std::string& Soutenance::heure() const {
-    return heure_;
-}
-
-const std::string& Soutenance::salle() const {
-    return salle_;
-}
-
-const Jury& Soutenance::jury() const {
-    return jury_;
-}
+const std::string& Soutenance::sujet() const {return sujet_;}
+const std::string& Soutenance::date() const {return date_;}
+const std::string& Soutenance::heure() const {return heure_;}
+const std::string& Soutenance::salle() const {return salle_;}
+const Jury& Soutenance::jury() const {return jury_;}
 
 double Soutenance::note() const {
     return note_;

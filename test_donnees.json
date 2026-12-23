@@ -1,0 +1,49 @@
+{
+    "conventions": [],
+    "jurys": [
+        {
+            "encadrant": "Professeur C",
+            "grade_minimum": 10.0,
+            "grade_president": 15.0,
+            "president": "Professeur A",
+            "rapporteur": "Professeur B"
+        }
+    ],
+    "offres": [
+        {
+            "conditions": "Bac+2 Informatique",
+            "date_limite": "2026-12-31",
+            "description": "Developpement d'applications informatiques",
+            "id_organisme": 10,
+            "identifiant": 1,
+            "intitule": "Developpeur C++"
+        }
+    ],
+    "organismes": [
+        {
+            "adresse": "Niamey",
+            "email": "mail",
+            "id": 1,
+            "nom": "Orange",
+            "tel": "0000"
+        }
+    ],
+    "soutenances": [
+        {
+            "date": "2026-12-20",
+            "heure": "09:00",
+            "jury": {
+                "encadrant": "Professeur C",
+                "grade_minimum": 10.0,
+                "grade_president": 15.0,
+                "president": "Professeur A",
+                "rapporteur": "Professeur B"
+            },
+            "note": -1.0,
+            "salle": "Salle 1",
+            "sujet": "Gestion des stages"
+        }
+    ],
+    "stages": [],
+    "version": 2
+}

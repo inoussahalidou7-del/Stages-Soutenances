@@ -1,5 +1,5 @@
 #include "uincampus/stages/service_planning.hpp"
-
+#include <iostream>
 #include <cassert>
 #include <stdexcept>
 
@@ -39,6 +39,7 @@ int main() {
     // Même salle, mais à une autre heure : accepté
     planning.programmer(s5, 30);
     assert(planning.planning().size() == 3);
+    std::cout << "Tous les tests ServicePlanning sont reussis.\n";
 
     return 0;
 }

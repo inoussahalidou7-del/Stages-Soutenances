@@ -1,32 +1,37 @@
 #pragma once
 #include <ostream>
 #include <string>
-#include "uincampus/stages/organisme_accueil.hpp"
 
 namespace uin::stages {
 
 /**
-* @brief Représente une offre de stage publiée par un organisme d'accueil.
-* Invariant : le titre et la description ne peuvent pas être vides.
+* @brief Représente une offre de stage publiée par un organisme.
+* Invariants : intitulé, description et date limite non vides.
 */
 class OffreStage {
 private:
-    std::string titre_;
+    int identifiant_;
+    std::string intitule_;
     std::string description_;
-    OrganismeAccueil organisme_;
+    std::string conditions_;
+    std::string date_limite_;
+    int id_organisme_;
 
 public:
-    OffreStage()=default;
-    OffreStage(std::string titre, std::string description,
-               OrganismeAccueil organisme);
+    OffreStage() = default;
+    OffreStage(int identifiant, std::string intitule, std::string description, std::string conditions, std::string date_limite, int id_organisme);
 
-    const std::string& titre() const noexcept;
+    int identifiant() const noexcept;
+    const std::string& intitule() const noexcept;
     const std::string& description() const noexcept;
-    const OrganismeAccueil& organisme() const noexcept;
+    const std::string& conditions() const noexcept;
+    const std::string& dateLimite() const noexcept;
+    int idOrganisme() const noexcept;
+
+    void modifierOffre(std::string intitule, std::string description, std::string conditions, std::string date_limite);
 
     bool operator==(const OffreStage& autre) const;
-
     friend std::ostream& operator<<(std::ostream& os, const OffreStage& o);
 };
 
-}
+} // namespace uin::stages

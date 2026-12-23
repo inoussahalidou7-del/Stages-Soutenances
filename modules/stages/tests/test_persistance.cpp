@@ -6,7 +6,7 @@
 TEST(TestPersistance, SauvegardeEtRechargement) {
     uin::stages::GestionnaireStage gestionnaire;
     gestionnaire.ajouterOrganisme(uin::stages::OrganismeAccueil(1, "Orange", "Niamey", "0000", "mail"));
-    gestionnaire.ajouterOffre(uin::stages::OffreStage("Dev C++","Developpement",gestionnaire.organismes()[0]));
+    gestionnaire.ajouterOffre(uin::stages::OffreStage(1,"Developpeur C++","Developpement d'applications informatiques","Bac+2 Informatique", "2026-12-31",10));
     gestionnaire.ajouterJury(uin::stages::Jury("Professeur A", 15.0, "Professeur B", "Professeur C", 10.0));
     gestionnaire.ajouterSoutenance(uin::stages::Soutenance("Gestion des stages", "2026-12-20", "09:00", "Salle 1", gestionnaire.jurys()[0]));
    

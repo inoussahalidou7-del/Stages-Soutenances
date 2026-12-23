@@ -59,8 +59,9 @@ Attributs proposés :
 
 Méthodes proposées :
 - Ajouter un organisme
-- Modifier les informations
-- Consulter les informations
+- Afficher les organismes
+- Modifier un organisme
+- Consulter un organisme
 
 ### 5.2 OffreStage
 
@@ -73,24 +74,26 @@ Attributs proposés :
 - Identifiant de l'organisme
 
 Méthodes proposées :
-- Créer une offre
+- Publier une offre
+- Afficher les offres
 - Modifier une offre
-- Consulter les offres
+- Consulter une offre
 
 ### 5.3 ConventionStage
 
 Attributs proposés :
 - Identifiant
-- Identifiant de l'étudiant
 - Identifiant de l'organisme
 - Identifiant du tuteur
 - Identifiant de l'enseignant encadrant
+- Matricule Etudiant
 - Sujet du stage
 - Date de début
 - Date de fin
 
 Méthodes proposées :
 - Créer une convention
+- Afficher les conventions
 - Modifier une convention
 - Vérifier les informations
 
@@ -104,6 +107,8 @@ Attributs proposés :
 - Date de fin
 
 Méthodes proposées :
+- Ajouter un stage
+- Afficher les stages
 - Consulter l'état du stage
 - Modifier l'état du stage
 - Vérifier une transition d'état
@@ -111,33 +116,51 @@ Méthodes proposées :
 ### 5.5 Jury
 
 Attributs proposés :
-- Identifiant
 - Président
+- Grade du président
 - Rapporteur
 - Encadrant
+- Grade minimum
 
 Méthodes proposées :
-- Ajouter un membre
-- Vérifier la composition du jury
+- Composer un membre
+- Affucher les jurys
+- Vérifier les contraintes
 - Vérifier les conditions de désignation du président
 
 ### 5.6 Soutenance
 
 Attributs proposés :
-- Identifiant
+- Sujet
 - Date
 - Heure
-- Durée
 - Salle
 - Jury
+- Note
 
 Méthodes proposées :
-- Planifier une soutenance
-- Modifier une programmation
-- Vérifier les conflits
+- Programmer une soutenance
+- Afficher les soutenances
+- Enregistrer une note
+- Consulter la soutenance
 
-### 5.7 Services Techniques
-#### Persistance
+### 5.7 GestionnaireStage
+
+Méthodes proposées :
+- Ajouter un organisme, une convention, un stage, une offre, un jury, une soutenance
+- Consulter les listes
+- Trouver un organisme, une convention, un stage, une offre
+- Modifier un organisme, une offre, une convention
+- Changer l'état d'un stage
+- Coordonner les opérations de gestion des stages
+
+### 5.8 ServicePlanning
+
+Méthodes proposées :
+- Organiser les soutenances
+- Verifier les conflits de planning (salle, membre de jury)
+
+### 5.9 Persistance (Services Techniques)
 
 La persistance n'est pas une classe : elle est assurée par des fonctions libres déclarées dans
 include/uincampus/stages/persistance.hpp et implémentées dans src/persistance.cpp, dans le namespace uin::stages. Ce choix évite d'introduire un état inutile (aucun attribut) et correspond à la couche « Services du module ».

@@ -16,9 +16,7 @@ private:
     std::string email_;
 
 public:
-    // Constructeur par défaut requis pour la désérialisation JSON
     OrganismeAccueil() = default;
-
     OrganismeAccueil(int identifiant, std::string nom, std::string adresse, std::string telephone, std::string email);
 
     int identifiant() const { return identifiant_; }
@@ -26,6 +24,10 @@ public:
     const std::string& adresse() const { return adresse_; }
     const std::string& telephone() const { return telephone_; }
     const std::string& email() const { return email_; }
+
+    void modifierInformations(std::string nom, std::string adresse, std::string telephone, std::string email);
+    friend std::ostream& operator<<(std::ostream& os, const OrganismeAccueil& o);
+
 };
 
 } // namespace uin::stages

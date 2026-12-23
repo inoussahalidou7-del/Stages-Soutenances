@@ -1,5 +1,4 @@
 #include "uincampus/stages/service_planning.hpp"
-
 #include <stdexcept>
 #include <string>
 
@@ -87,5 +86,35 @@ const std::vector<ServicePlanning::Creneau>&
 ServicePlanning::planning() const {
     return planning_;
 }
+
+bool ServicePlanning::verifierConflit(
+    const Soutenance& soutenance,
+    const std::vector<Soutenance>& toutes) const {
+
+    const int debut = convertirHeure(soutenance.heure());
+    const int fin = debut + 60; // durée par défaut : 1 heure
+
+    for (const auto& autre : toutes) {
+        if (&autre == &soutenance) continue;
+        if (autre.date() != soutenance.date()) continue;
+
+        const int debut2 = convertirHeure(autre.heure());
+        const int fin2 = debut2 + 60;
+
+        if (!chevauche(debut, fin, debut2, fin2)) continue;
+
+        if (autre.salle() == soutenance.salle()) return true;
+        if (memeJury(autre.jury(), soutenance.jury())) return true;
+    }
+
+    return false;
+}
+
+bool ServicePlanning::planifier(
+    const Soutenance& soutenance,
+    const std::vector<Soutenance>& toutes) const {
+    return !verifierConflit(soutenance, toutes);
+}
+
 
 } // namespace uin::stages

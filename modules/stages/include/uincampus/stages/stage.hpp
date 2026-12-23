@@ -25,16 +25,16 @@ private:
 
 public:
     Stage() = default;
-
     Stage(int identifiant, int id_convention, EtatStage etat, std::string date_debut, std::string date_fin);
 
-    int identifiant() const { return identifiant_; }
-    int idConvention() const { return id_convention_; }
-    EtatStage etat() const { return etat_; }
-    const std::string& dateDebut() const { return date_debut_; }
-    const std::string& dateFin() const { return date_fin_; }
+    int identifiant() const noexcept;
+    int idConvention() const noexcept;
+    EtatStage etat() const noexcept;
+    const std::string& dateDebut() const noexcept;
+    const std::string& dateFin() const noexcept;
 
-    void changerEtat(EtatStage nouvelEtat) { etat_ = nouvelEtat; }
+    bool transitionValide(EtatStage nouvelEtat) const;
+    void changerEtat(EtatStage nouvelEtat);
 };
 
 } // namespace uin::stages

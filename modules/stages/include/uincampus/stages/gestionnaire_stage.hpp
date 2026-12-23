@@ -31,6 +31,10 @@ public:
     void ajouterOffre(const OffreStage& o) { offres_.push_back(o); }
     void ajouterJury(const Jury& j) { jurys_.push_back(j); }
     void ajouterSoutenance(const Soutenance& s) { soutenances_.push_back(s); }
+    void modifierOrganisme(int id, std::string nom, std::string adresse, std::string telephone, std::string email);
+    void modifierOffre(int id, std::string intitule, std::string description, std::string conditions, std::string date_limite);
+    void modifierConvention(int id, std::string sujet, std::string date_debut, std::string date_fin);
+    void changerEtatStage(int id, EtatStage nouvelEtat);
 
 
     const std::vector<OrganismeAccueil>& organismes() const;
@@ -39,8 +43,14 @@ public:
     const std::vector<OffreStage>& offres() const { return offres_; }
     const std::vector<Jury>& jurys() const { return jurys_; }
     const std::vector<Soutenance>& soutenances() const { return soutenances_; }
+    
     std::optional<OrganismeAccueil> trouverOrganisme(int identifiant) const;
     std::optional<Stage> trouverStage(int identifiant) const;
+    std::optional<ConventionStage> trouverConvention(int id) const;
+    std::optional<OffreStage> trouverOffre(int id) const;
+
+    Soutenance& soutenance(std::size_t index);
+    const Soutenance& soutenance(std::size_t index) const ;
 };
 
 } // namespace uin::stages

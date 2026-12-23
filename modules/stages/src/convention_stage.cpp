@@ -17,4 +17,18 @@ namespace uin::stages {
         }
     }
 
+    bool ConventionStage::verifierInformations() const {
+    return !sujet_.empty() && !date_debut_.empty() && !date_fin_.empty()
+        && date_debut_ <= date_fin_;
+    }
+
+    void ConventionStage::modifierConvention(std::string sujet, std::string date_debut, std::string date_fin) {
+        if (sujet.empty() || date_debut > date_fin) {
+            throw std::invalid_argument("Convention invalide.");
+        }
+        sujet_ = std::move(sujet);
+        date_debut_ = std::move(date_debut);
+        date_fin_ = std::move(date_fin);
+    }
+
 } // namespace uin::stages

@@ -19,11 +19,7 @@ private:
 
 public:
     Jury()=default;
-    Jury(std::string president,
-         double grade_president,
-         std::string rapporteur,
-         std::string encadrant,
-         double grade_minimum);
+    Jury(std::string president, double grade_president, std::string rapporteur, std::string encadrant, double grade_minimum);
 
     const std::string& president() const;
     const std::string& rapporteur() const;
@@ -33,6 +29,8 @@ public:
     double gradeMinimum() const;
 
     bool operator==(const Jury& autre) const;
+    bool verifierContraintes() const;
+    bool verifierConditionsDesignationPresident() const;
 
     friend std::ostream& operator<<(std::ostream& os, const Jury& jury);
 };

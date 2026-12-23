@@ -19,11 +19,7 @@ private:
 
 public:
     Soutenance()=default;
-    Soutenance(std::string sujet,
-               std::string date,
-               std::string heure,
-               std::string salle,
-               Jury jury);
+    Soutenance(std::string sujet, std::string date, std::string heure, std::string salle, Jury jury);
 
     const std::string& sujet() const;
     const std::string& date() const;

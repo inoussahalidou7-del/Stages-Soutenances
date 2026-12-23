@@ -3,6 +3,7 @@
 #include <cassert>
 #include <stdexcept>
 #include <iostream>
+#include <sstream>
 
 using namespace uin::stages;
 
@@ -17,45 +18,64 @@ int main()
     );
 
     OffreStage offre(
+        1,
         "Developpeur C++",
         "Developpement d'applications informatiques",
-        organisme
+        "Bac+2 Informatique",
+        "2026-12-31",
+        10
     );
+    
+    assert(offre.identifiant() == 1);
+    assert(offre.intitule() == "Developpeur C++");
+    assert(offre.description() == "Developpement d'applications informatiques");
+    assert(offre.conditions() == "Bac+2 Informatique");
+    assert(offre.dateLimite() == "2026-12-31");
+    assert(offre.idOrganisme() == 10);
 
-    assert(offre.titre() == "Developpeur C++");
-    assert(offre.description() ==
-           "Developpement d'applications informatiques");
-    assert(offre.organisme().nom() == "SONITEL");
+    OffreStage copie = offre;
+    assert(offre==copie);
 
-    bool erreur_titre = false;
+    bool erreur_intitule = false;
 
     try {
-        OffreStage mauvaise(
-            "",
-            "Description valide",
-            organisme
-        );
+        OffreStage mauvaise(2,"","Description valide", "Conditions", "2026-12-31", 10);
     } catch (const std::invalid_argument&) {
-        erreur_titre = true;
+        erreur_intitule = true;
     }
 
-    assert(erreur_titre);
+    assert(erreur_intitule);
 
     bool erreur_description = false;
 
     try {
-        OffreStage mauvaise(
-            "Developpeur",
-            "",
-            organisme
-        );
+        OffreStage mauvaise(3, "Intitule valide", "", "Conditions", "2026-12-31", 10);
     } catch (const std::invalid_argument&) {
         erreur_description = true;
     }
 
     assert(erreur_description);
 
-    std::cout << "Tous les tests OffreStage sont reussis.\n";
+    bool erreur_date = false;
+    try {
+        OffreStage mauvaise(4, "Intitule valide", "Description valide", "Conditions", "", 10);
+    } catch (const std::invalid_argument&) {
+        erreur_date = true;
+    }
+    assert(erreur_date);
 
+    offre.modifierOffre("Developpeur C++ Senior","Developpement d'applications critiques","Bac+2 + experience", "2027-01-15");
+
+    assert(offre.intitule() == "Developpeur C++ Senior");
+    assert(offre.description() == "Developpement d'applications critiques");
+    assert(offre.conditions() == "Bac+2 + experience");
+    assert(offre.dateLimite() == "2027-01-15");
+
+    std::ostringstream sortie;
+    sortie << offre;
+    assert(sortie.str().find("Developpeur C++ Senior") != std::string::npos);
+
+    std::cout << "Tous les tests OffreStage sont reussis.\n";
     return 0;
 }
+

@@ -39,16 +39,22 @@ namespace uin::stages {
     // --- OffreStage ---
     void to_json(nlohmann::json& j, const OffreStage& o) {
         j = nlohmann::json{
-        {"titre", o.titre()},
+        {"identifiant", o.identifiant()},
+        {"intitule", o.intitule()},
         {"description", o.description()},
-        {"organisme", o.organisme()}
+        {"conditions", o.conditions()},
+        {"date_limite", o.dateLimite()},
+        {"id_organisme", o.idOrganisme()}
         };
     }
     void from_json(const nlohmann::json& j, OffreStage& o) {
         o = OffreStage(
-        j.at("titre").get<std::string>(),
+        j.at("identifiant").get<int>(),
+        j.at("intitule").get<std::string>(),
         j.at("description").get<std::string>(),
-        j.at("organisme").get<OrganismeAccueil>()
+        j.at("conditions").get<std::string>(),
+        j.at("date_limite").get<std::string>(),
+        j.at("id_organisme").get<int>()
         );
     }
 
@@ -100,7 +106,6 @@ namespace uin::stages {
     // --- Persistance Globale ---
     void sauvegarderDonnees(const GestionnaireStage& gestionnaire, const std::string& chemin) {
         nlohmann::json j;
-        j["version"] = 1;
         j["version"] = 2;
         j["organismes"] = gestionnaire.organismes();
         j["conventions"] = gestionnaire.conventions();

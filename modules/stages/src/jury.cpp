@@ -10,15 +10,11 @@ namespace {
 
 bool estVide(const std::string& texte) {
     return texte.find_first_not_of(" \t\n\r") == std::string::npos;
-}
+    }
 
-} // namespace
+} 
 
-Jury::Jury(std::string president,
-           double grade_president,
-           std::string rapporteur,
-           std::string encadrant,
-           double grade_minimum)
+Jury::Jury(std::string president, double grade_president, std::string rapporteur, std::string encadrant, double grade_minimum)
     : president_(std::move(president)),
       rapporteur_(std::move(rapporteur)),
       encadrant_(std::move(encadrant)),
@@ -44,25 +40,11 @@ Jury::Jury(std::string president,
     }
 }
 
-const std::string& Jury::president() const {
-    return president_;
-}
-
-const std::string& Jury::rapporteur() const {
-    return rapporteur_;
-}
-
-const std::string& Jury::encadrant() const {
-    return encadrant_;
-}
-
-double Jury::gradePresident() const {
-    return grade_president_;
-}
-
-double Jury::gradeMinimum() const {
-    return grade_minimum_;
-}
+    const std::string& Jury::president() const {return president_;}
+    const std::string& Jury::rapporteur() const {return rapporteur_;}
+    const std::string& Jury::encadrant() const {return encadrant_;}
+    double Jury::gradePresident() const {return grade_president_;}
+    double Jury::gradeMinimum() const {return grade_minimum_;}
 
 bool Jury::operator==(const Jury& autre) const {
     return president_ == autre.president_
@@ -72,13 +54,17 @@ bool Jury::operator==(const Jury& autre) const {
         && grade_minimum_ == autre.grade_minimum_;
 }
 
-std::ostream& operator<<(std::ostream& os, const Jury& jury) {
-    os << "Jury :\n"
-       << "Président : " << jury.president_ << '\n'
-       << "Rapporteur : " << jury.rapporteur_ << '\n'
-       << "Encadreur : " << jury.encadrant_ << '\n'
-       << "Grade du président : " << jury.grade_president_;
+bool Jury::verifierContraintes() const {
+    return !estVide(president_) && !estVide(rapporteur_) && !estVide(encadrant_)
+        && president_ != encadrant_
+        && rapporteur_ != president_ && rapporteur_ != encadrant_;
+}
 
+bool Jury::verifierConditionsDesignationPresident() const {
+    return grade_president_ >= grade_minimum_;
+}
+std::ostream& operator<<(std::ostream& os, const Jury& jury) {
+    os << "Jury :\n"  << "Président : " << jury.president_ << '\n' << "Rapporteur : " << jury.rapporteur_ << '\n' << "Encadreur : " << jury.encadrant_ << '\n' << "Grade du président : " << jury.grade_president_;
     return os;
 }
 

@@ -110,12 +110,3 @@
 | Inoussa | Responsable de livraison + Data Manager | Organisation Git, branches, Pull Requests, `JOURNAL.md`, `OrganismeAccueil`, `ConventionStage`, `Stage`, `GestionnaireStage`, `Persistance`, menu interactif, export CSV, options CLI, tests GoogleTest |
 | Ilyacine | Conception + Logique métier | `docs/conception.md`, `OffreStage`, `Jury`, `Soutenance`, tests autonomes, diagramme de classes, `ServicePlanning` (en cours) |
 
----
-
-## Reste à faire avant le Jalon 3
-
-- `ServicePlanning` (STG-05) côté Ilyacine.
-- Mise à jour de `docs/conception.md` : ajout de `Persistance`, `GestionnaireStage`, opérations CRUD.
-- Rapport final `docs/rapport.md` (5 à 8 pages).
-- Revue croisée (section 9 du cahier des charges).
-- Éventuellement : journalisation (`std::clog`), second rapport exportable, tests GoogleTest pour les classes de Ilyacine.
