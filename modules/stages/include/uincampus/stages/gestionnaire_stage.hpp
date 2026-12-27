@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include <fstream>
+#include <string>
 #include "uincampus/stages/organisme_accueil.hpp"
 #include "uincampus/stages/convention_stage.hpp"
 #include "uincampus/stages/stage.hpp"
@@ -21,6 +23,7 @@ private:
     std::vector<OffreStage> offres_;
     std::vector<Jury> jurys_;
     std::vector<Soutenance> soutenances_;
+    mutable std::ofstream journal_;
 
 public:
     GestionnaireStage() = default;
@@ -35,6 +38,7 @@ public:
     void modifierOffre(int id, std::string intitule, std::string description, std::string conditions, std::string date_limite);
     void modifierConvention(int id, std::string sujet, std::string date_debut, std::string date_fin);
     void changerEtatStage(int id, EtatStage nouvelEtat);
+    void journaliser(const std::string& message) const;
 
 
     const std::vector<OrganismeAccueil>& organismes() const;
