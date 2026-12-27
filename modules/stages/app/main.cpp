@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 #include <regex>
 #include <cctype>
 #include <stdexcept>
@@ -133,6 +134,23 @@ double lireDouble(const std::string& message) {
         }
     }
 }
+// Lire Heure
+std::string lireHeure(const std::string& message) {
+    std::string saisie;
+    std::regex formatHeure(R"(^([01]\d|2[0-3]):[0-5]\d$)");
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, saisie);
+        if (std::regex_match(saisie, formatHeure)){
+            if (saisie.size() == 4){ 
+            saisie= "0" + saisie;
+        }
+        return saisie;
+        }
+        std::cout << "Erreur : heure invalide. Utilisez HH:MM (ex: 09:00).\n";
+    }
+}
+
 // ==========================================
 // SOUS-MENUS
 // ==========================================
@@ -385,7 +403,7 @@ void menuSoutenances(GestionnaireStage& g) {
         if (choix == 1) {
             std::string sujet = lireTexte("Sujet : ");
             std::string date = lireDate("Date : ");
-            std::string heure = lireTexte("Heure : ");
+            std::string heure = lireHeure("Heure (HH:MM): ");
             std::string salle = lireTexte("Salle : ");
             int idx = lireEntier("Index du jury : ");
             if (idx < 0 || static_cast<std::size_t>(idx) >= g.jurys().size()) { std::cout << "Jury introuvable.\n"; continue; }
@@ -440,8 +458,13 @@ void menuPlanning(GestionnaireStage& g) {
         if (choix == 1) {
             int idx = lireEntier("Index de la soutenance : ");
             if (idx < 0 || static_cast<std::size_t>(idx) >= g.soutenances().size()) { std::cout << "Introuvable.\n"; continue; }
-            bool ok = planning.planifier(g.soutenances()[static_cast<std::size_t>(idx)], g.soutenances());
-            std::cout << (ok ? "Soutenance planifiee.\n" : "Conflit de planning.\n");
+            int duree = lireEntier("Duree (minutes):");
+            try {
+                planning.programmer(g.soutenances()[static_cast<std::size_t>(idx)], duree);
+                std::cout << "Soutenance planifiee.\n";
+            } catch (const std::exception& e) {
+                std::cout << "Erreur planning : " << e.what() << "\n";
+            }
         } else if (choix == 2) {
             int idx = lireEntier("Index de la soutenance : ");
             if (idx < 0 || static_cast<std::size_t>(idx) >= g.soutenances().size()) { std::cout << "Introuvable.\n"; continue; }
@@ -486,6 +509,7 @@ int main(int argc, char* argv[]) {
         std::cout << "7. Planning\n";
         std::cout << "8. Rapport de synthese\n";
         std::cout << "9. Exporter les conventions en CSV\n";
+        std::cout << "10. Exporter le rapport de synthese\n";
         std::cout << "0. Quitter et sauvegarder\n";
 
         choix = lireEntier("Votre choix : ");
@@ -513,6 +537,22 @@ int main(int argc, char* argv[]) {
                     exporterConventionsCSV(gestionnaire, "conventions.csv");
                     std::cout << "Export CSV reussi : conventions.csv\n";
                 } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
+                break;
+            }
+            case 10: {
+                std::ofstream f("rapport.txt");
+                if (!f.is_open()) {
+                    std::cout << "Impossible d'ouvrir rapport.txt.\n";
+                    break;
+                }
+                f << "Rapport de synthese UIN-Campus - Stages\n";
+                f << "Organismes : " << gestionnaire.organismes().size() << "\n";
+                f << "Offres : " << gestionnaire.offres().size() << "\n";
+                f << "Conventions : " << gestionnaire.conventions().size() << "\n";
+                f << "Stages : " << gestionnaire.stages().size() << "\n";
+                f << "Jurys : " << gestionnaire.jurys().size() << "\n";
+                f << "Soutenances : " << gestionnaire.soutenances().size() << "\n";
+                std::cout << "Rapport exporte : rapport.txt\n";
                 break;
             }
             case 0: {

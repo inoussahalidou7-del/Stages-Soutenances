@@ -1,5 +1,6 @@
 #include "uincampus/stages/soutenance.hpp"
 #include <cmath>
+#include <regex>
 #include <stdexcept>
 #include <utility>
 
@@ -16,6 +17,10 @@ Soutenance::Soutenance(std::string sujet, std::string date, std::string heure, s
     if (sujet_.empty() || date_.empty() ||
         heure_.empty() || salle_.empty()) {
         throw std::invalid_argument("Les informations de soutenance sont obligatoires.");
+    }
+    std::regex formatHeure(R"(^([01]\d|2[0-3]):[0-5]\d$)");
+    if (std::regex_match(heure_, formatHeure)){
+        throw std::invalid_argument("Heure invalide. Utilisez le format HH:MM");
     }
 }
 
