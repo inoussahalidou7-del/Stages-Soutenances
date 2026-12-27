@@ -1,5 +1,6 @@
 #include "uincampus/stages/gestionnaire_stage.hpp"
 #include "uincampus/stages/soutenance.hpp"
+#include <string>
 
 namespace uin::stages {
 
@@ -100,6 +101,11 @@ namespace uin::stages {
     }
     const Soutenance& GestionnaireStage::soutenance(std::size_t index) const {
         return soutenances_.at(index);
+    }
+
+    void GestionnaireStage::journaliser(const std::string& message) const {
+        journal_ << message << "\n";
+        journal_.flush();
     }
 
 } // namespace uin::stages
