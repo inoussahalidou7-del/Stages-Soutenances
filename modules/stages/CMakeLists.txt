@@ -24,6 +24,7 @@ add_library(uincampus_stages
     src/soutenance.cpp
     src/jury.cpp
     src/service_planning.cpp
+    src/journal.cpp
 )
 
 target_include_directories(uincampus_stages PUBLIC include)

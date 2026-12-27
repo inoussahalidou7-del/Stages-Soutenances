@@ -1,3 +1,4 @@
+#include <exception>
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -494,8 +495,8 @@ int main(int argc, char* argv[]) {
     try {
         chargerDonnees(gestionnaire, fichier_donnees);
         std::cout << "Donnees chargees avec succes.\n";
-    } catch (...) {
-        std::cout << "Aucune donnee existante, demarrage a vide.\n";
+    } catch (const std::exception& e) {
+        std::cout << "Aucune donnee existante("<< e.what() <<"), demarrage a vide.\n";
     }
 
     while (choix != 0) {
