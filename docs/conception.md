@@ -174,6 +174,18 @@ include/uincampus/stages/persistance.hpp et implémentées dans src/persistance.
 - **Garantie de sûreté** : un échec de sauvegarde ne détruit jamais le fichier existant
 (écriture dans 'chemin + ".tmp"', puis std::filesystem::rename).
 
+### 5.10 Journalisation
+
+La journalisation est assurée par une classe 'Journal' (fichier 'journal.hpp' / 'journal.cpp') :
+
+- 'Journal(const std::string& chemin)' : ouvre le fichier en mode ajout.
+- 'info(const std::string& message)' : écrit `[INFO] ...`.
+- 'erreur(const std::string& message)' : écrit `[ERREUR] ...`.
+
+Le fichier 'journal.log' est généré à la racine du projet. Il est ignoré par Git via '.gitignore'.
+
+Si la journalisation est réalisée via `std::clog` redirigé vers 'journal.log', mentionne simplement que les actions significatives sont écrites dans 'journal.log' au format `[INFO]` / `[ERREUR]`.
+
 ## 6. Relations entre les classes
 
 Les principales relations envisagées sont les suivantes :
