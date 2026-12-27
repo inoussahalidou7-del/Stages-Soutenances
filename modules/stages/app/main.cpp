@@ -172,6 +172,7 @@ void menuOrganismes(GestionnaireStage& g) {
             try {
                 g.ajouterOrganisme(OrganismeAccueil(id, nom, adresse, tel, email));
                 std::cout << "Organisme ajoute !\n";
+                std::clog << "[INFO] Ajout organisme id=" << id << "\n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.organismes().empty()) {
@@ -268,6 +269,7 @@ void menuConventions(GestionnaireStage& g){
             try {
                 g.ajouterConvention(ConventionStage(id, id_etud, id_orga, id_tuteur, id_ens, sujet, debut, fin));
                 std::cout << "Convention ajoutee !\n";
+                std::clog << "[INFO] Ajout convention id=" << id << "\n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.conventions().empty()) std::cout << "Aucune convention.\n";
@@ -320,6 +322,7 @@ void menuStages(GestionnaireStage& g) {
             try {
                 g.ajouterStage(Stage(id, id_conv, EtatStage::Propose, debut, fin));
                 std::cout << "Stage ajoute !\n";
+                std::clog << "[INFO] Ajout stage id=" << id << "\n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.stages().empty()) {
@@ -491,12 +494,17 @@ int main(int argc, char* argv[]) {
     GestionnaireStage gestionnaire;
     std::string fichier_donnees = "sauvegarde_stages.json";
     int choix = -1;
+    std::ofstream logFile("journal.log", std::ios::app);
+    if (logFile.is_open()) {
+        std::clog.rdbuf(logFile.rdbuf());
+    }
 
     try {
         chargerDonnees(gestionnaire, fichier_donnees);
         std::cout << "Donnees chargees avec succes.\n";
     } catch (const std::exception& e) {
         std::cout << "Aucune donnee existante("<< e.what() <<"), demarrage a vide.\n";
+        std::clog << "[ERREUR] " << e.what() << "\n";
     }
 
     while (choix != 0) {
@@ -537,6 +545,7 @@ int main(int argc, char* argv[]) {
                 try {
                     exporterConventionsCSV(gestionnaire, "conventions.csv");
                     std::cout << "Export CSV reussi : conventions.csv\n";
+                    std::clog << "[INFO] Export CSV\n";
                 } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
                 break;
             }
@@ -554,6 +563,7 @@ int main(int argc, char* argv[]) {
                 f << "Jurys : " << gestionnaire.jurys().size() << "\n";
                 f << "Soutenances : " << gestionnaire.soutenances().size() << "\n";
                 std::cout << "Rapport exporte : rapport.txt\n";
+                std::clog << "[INFO] Export rapport\n";
                 break;
             }
             case 0: {
@@ -563,6 +573,7 @@ int main(int argc, char* argv[]) {
                     std::cout << "Au revoir !\n";
                 } catch (const std::exception& e) {
                     std::cout << "Erreur sauvegarde : " << e.what() << "\n";
+                    std::clog << "[ERREUR]" << e.what() << "\n";
                     return 1;
                 }
                 break;
