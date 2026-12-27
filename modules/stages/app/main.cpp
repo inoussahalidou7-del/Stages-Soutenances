@@ -220,6 +220,7 @@ void menuOffres(GestionnaireStage& g) {
             try {
                 g.ajouterOffre(OffreStage(id, intitule, desc, cond, dateLim, idOrga));
                 std::cout << "Offre ajoutee !\n";
+                std::clog << "[INFO] Ajout offre id=" << id << "\n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.offres().empty()) {
@@ -349,6 +350,7 @@ void menuStages(GestionnaireStage& g) {
             try {
                 g.changerEtatStage(id, static_cast<EtatStage>(e));
                 std::cout << "Etat modifie !\n";
+                std::clog << "[INFO] Changement etat stage id=" << id << "\n";
             } catch (const std::exception& ex) { std::cout << "Erreur : " << ex.what() << "\n"; }
         } else if (choix == 5) {
             int id = lireEntier("ID : ");
@@ -376,6 +378,7 @@ void menuJurys(GestionnaireStage& g) {
             try {
                 g.ajouterJury(Jury(pres, grade, rapp, enc, gmin));
                 std::cout << "Jury ajoute !\n";
+                std::clog << "[INFO] Ajout jury \n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.jurys().empty()) {
@@ -414,6 +417,7 @@ void menuSoutenances(GestionnaireStage& g) {
             try {
                 g.ajouterSoutenance(Soutenance(sujet, date, heure, salle, g.jurys()[static_cast<std::size_t>(idx)]));
                 std::cout << "Soutenance ajoutee !\n";
+                std::clog << "[INFO] Ajout soutenance \n";
             } catch (const std::exception& e) { std::cout << "Erreur : " << e.what() << "\n"; }
         } else if (choix == 2) {
             if (g.soutenances().empty()) {
@@ -466,6 +470,7 @@ void menuPlanning(GestionnaireStage& g) {
             try {
                 planning.programmer(g.soutenances()[static_cast<std::size_t>(idx)], duree);
                 std::cout << "Soutenance planifiee.\n";
+                std::clog << "[INFO] Planning soutenance index=" << idx << "\n";
             } catch (const std::exception& e) {
                 std::cout << "Erreur planning : " << e.what() << "\n";
             }
