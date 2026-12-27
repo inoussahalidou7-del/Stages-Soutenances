@@ -24,7 +24,7 @@ jobs:
         run: cmake --build --preset debug
 
       - name: Lancer les tests GoogleTest
-        run: ./build/debug/modules/stages/uin-stages-tests
+        run: ./build/debug/modules/stages/uincampus_stages_tests
 
       - name: Lancer les programmes de vérification
         run: |
