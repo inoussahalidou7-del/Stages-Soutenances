@@ -43,7 +43,7 @@ Nous avons visé le **niveau de base** du cahier des charges, complété par plu
 5. Composer un jury et vérifier ses contraintes.
 6. Planifier une soutenance sans conflit de salle ni de membre de jury.
 7. Exporter les conventions en CSV.
-8. Afficher un rapport de synthèse.
+8. Afficher et exporter un rapport de synthèse.
 9. Sauvegarder et recharger les données.
 
 ### 2.3 Règles métier et invariants
@@ -169,13 +169,11 @@ Limites connues :
 - Journalisation applicative (`std::clog` / fichier de log) non implémentée (EF-C08).
 - Second rapport exportable (EF-C09 approfondissement) non fait.
 - Tests GoogleTest non étendus à toutes les classes.
-- Dates en chaînes plutôt qu’en `<chrono>` (ET-20 approfondissement).
 
 Perspectives :
 - Journalisation et second rapport.
 - Couverture de code et CI.
 - Tests GoogleTest supplémentaires.
-- Passage à `<chrono>` pour les dates.
 
 ## 6. Annexes
 - Dépôt GitHub : https://github.com/inoussahalidou7-del/Stages-Soutenances
